@@ -1,0 +1,48 @@
+{
+  "name": "prod-down",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server.mjs",
+    "dev": "node server.mjs --dev",
+    "test:ui": "node test/browser.mjs && node test/library.mjs",
+    "test:room": "node test/room.mjs",
+    "test:library": "node test/library.mjs",
+    "test:live": "node test/live.mjs",
+    "test:handsfree": "node test/handsfree.mjs",
+    "test:bridge": "node test/bridge.mjs",
+    "test:voice": "node test/conversation.mjs",
+    "format": "prettier --write src server.mjs accounts.mjs public/mic.js test vite.config.ts"
+  },
+  "description": "Practice a production incident with a deterministic replay, a patch lab and a multilingual Sarvam team.",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/theme-one-dark": "^6.1.3",
+    "@codemirror/view": "^6.44.4",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "acorn": "^8.19.2",
+    "codemirror": "^6.0.2",
+    "express": "^5.3.0",
+    "lucide-react": "^1.95.0",
+    "multer": "^2.5.0",
+    "pdfkit": "^0.21.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "5.9",
+    "vite": "^8.4.5"
+  }
+}

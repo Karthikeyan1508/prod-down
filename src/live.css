@@ -1,0 +1,291 @@
+.handsButton {
+  background: color-mix(in srgb, var(--green) 10%, var(--paper));
+  color: var(--ink);
+  font-size: 11.5px;
+  border: 1px solid color-mix(in srgb, var(--green) 40%, var(--line));
+  border-radius: 8px;
+  padding: 7px 9px;
+  gap: 5px;
+}
+.handsButton svg {
+  width: 14px;
+  height: 14px;
+}
+.incident .calling {
+  padding: 9px 14px;
+  gap: 7px;
+}
+.incident .calling > div {
+  min-width: 0;
+  flex: 1;
+}
+.incident .calling small {
+  overflow-wrap: anywhere;
+}
+.incident .calling .subtle {
+  font-size: 12px;
+  padding: 4px;
+}
+.callHint {
+  font-size: 11px;
+  color: var(--note);
+  padding: 7px 16px;
+  line-height: 1.45;
+  border-bottom: 1px solid var(--line);
+  background: var(--layer);
+}
+@media (max-width: 420px) {
+  .calling .soundWave {
+    display: none;
+  }
+  .incident .calling {
+    padding: 6px 10px;
+  }
+  .handsButton {
+    padding: 6px;
+  }
+}
+.incident .bridge {
+  --tone: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  padding: 7px 10px 7px 15px;
+  margin: -5px 0 var(--space);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  font-size: 12.5px;
+  color: var(--note);
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--tone) 6%, var(--paper)),
+    var(--paper) 47%
+  );
+  font-variant-numeric: tabular-nums;
+}
+.incident .bridge.hot,
+.impactSummary.hot {
+  --tone: var(--red);
+}
+.incident .bridge.calm,
+.impactSummary.calm {
+  --tone: var(--green);
+}
+.bridge > span {
+  white-space: nowrap;
+}
+.bridge b {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 610;
+}
+.bridge .pulseLabel,
+.bridge .bridgeNote,
+.agentTag {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.bridge .pulseLabel {
+  color: var(--tone);
+  font-size: 11px;
+  font-weight: 720;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.bridge .bridgeNote {
+  border-left: 1px solid var(--rule);
+  padding-left: 18px;
+  overflow: hidden;
+  flex: 1;
+}
+.bridge.hot .bridgeNote,
+.bridge .undoNow {
+  color: var(--red);
+}
+.bridge .respond {
+  background: var(--fill);
+  border: 1px solid var(--rule);
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 12px;
+  margin-left: auto;
+}
+.bridge .respond:hover,
+.delegates button:hover,
+.findings button:hover {
+  border-color: var(--edge);
+}
+.bridge .respond svg:last-child {
+  width: 13px;
+}
+.responseSheet {
+  width: min(94vw, 540px);
+  max-height: 90dvh;
+}
+.responseSheet .form {
+  gap: 15px;
+}
+.responseSheet p {
+  font-size: 13px;
+  margin-top: 5px;
+}
+.impactSummary,
+.runbook {
+  padding: 15px;
+  background: var(--fill);
+  border-radius: 12px;
+}
+.impactSummary strong {
+  color: var(--tone, var(--gold));
+  line-height: 1.6;
+}
+.runbook button,
+.runbook details {
+  margin: 12px 9px 0 0;
+}
+.runbook summary {
+  font-size: 13px;
+  color: var(--note);
+}
+.delegates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.delegates button,
+.findings button {
+  display: flex;
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 10px;
+  gap: 10px;
+  font-size: 13px;
+}
+.delegates small,
+.findings small {
+  display: block;
+  line-height: 1.4;
+  margin-top: 3px;
+  font-size: 11.5px;
+}
+.delegates .avatar,
+.findings .avatar {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+}
+.findings {
+  display: grid;
+  gap: 8px;
+}
+.findings button > span {
+  flex: 1;
+}
+.form label.aiOption {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  line-height: 1.5;
+  font-size: 13px;
+}
+.form label.aiOption input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--key);
+}
+.agentTag {
+  font-size: 11px;
+  color: var(--violet);
+  margin-top: 5px;
+}
+.agentTag svg {
+  width: 13px;
+}
+.metricMode {
+  display: flex;
+  gap: 4px;
+  border-radius: 10px;
+  background: var(--fill);
+  padding: 4px;
+}
+.metricMode button {
+  padding: 8px;
+  flex: 1;
+  border-radius: 7px;
+  color: var(--note);
+  font-size: 12px;
+}
+.metricMode [aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--lift);
+}
+@media (min-width: 1001px) {
+  .incident {
+    --rail: clamp(558px, calc(100dvh - 264px), 915px);
+  }
+  .incident .intro {
+    padding-block: 17px;
+  }
+}
+@media (max-width: 1000px) {
+  .incident .bridge {
+    margin: 4px 0 11px;
+    gap: 10px;
+  }
+}
+@media (max-width: 740px) {
+  .incident .bridge {
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+  }
+  .bridge .bridgeNote {
+    flex: 1 1 100%;
+    order: 5;
+    padding: 2px 0;
+    border: 0;
+    font-size: 12px;
+  }
+  .bridge .respond {
+    font-size: 11.5px;
+    padding: 6px 8px;
+    gap: 3px;
+  }
+  .bridge .respond svg:last-child {
+    display: none;
+  }
+  .bridge b {
+    font-size: 12px;
+  }
+  .bridge .pulseLabel {
+    font-size: 10px;
+  }
+  .bridge .undoNow {
+    order: 6;
+  }
+}
+@media (max-width: 405px) {
+  .bridge .respond svg,
+  .bridge .pulseLabel svg {
+    display: none;
+  }
+  .incident .bridge {
+    gap: 6px;
+  }
+  .delegates button {
+    padding: 7px;
+    gap: 5px;
+  }
+  .delegates .avatar {
+    width: 21px;
+    height: 21px;
+  }
+}

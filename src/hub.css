@@ -1,0 +1,1334 @@
+/* Incident selection */
+:root {
+  --ink: #f2f4f8;
+  --paper: #14171d;
+  --fill: #191d25;
+  --hover: #202530;
+  --soft: #ff78620c;
+  --edge: #ff7862a3;
+  --rule: #303541;
+  --note: #acb5c4;
+  --violet: #baa1ff;
+  --gold: #f1b561;
+  --key: #ff7966;
+}
+[data-theme='light'] {
+  --ink: #192133;
+  --paper: white;
+  --fill: #f3f5f9;
+  --hover: #eef1f7;
+  --soft: #fff6f2;
+  --edge: #ed886f;
+  --rule: #dce1e8;
+  --note: #545e73;
+  --violet: #6e48b1;
+  --gold: #a76210;
+  --key: #d53e2a;
+}
+.hub {
+  min-height: 100vh;
+  letter-spacing: -0.012em;
+  background: var(--bg);
+}
+.hubShell {
+  width: min(91%, 1360px);
+  margin: auto;
+}
+.hub .top {
+  height: 70px;
+}
+.hub nav button {
+  font-size: 14px;
+}
+.hub .brand {
+  margin-right: 40px;
+}
+.hub main {
+  padding: 36px 0 55px;
+}
+.hub h1 {
+  font-size: 25px;
+  letter-spacing: -0.042em;
+  font-weight: 650;
+}
+.hub h2 {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  font-weight: 640;
+}
+.hub h3,
+.records h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 9px;
+}
+.roleHeading,
+.libraryTop,
+.roleChoice,
+.roleGrid,
+.catalogTools,
+.filters,
+.tags,
+.eta,
+.tier,
+.local,
+.caseName strong,
+.roleChoice i,
+.posterTools,
+.lastRun,
+.runState,
+.goRun,
+.critical,
+.search,
+.backHub {
+  display: flex;
+  align-items: center;
+}
+.roleHeading,
+.libraryTop {
+  justify-content: space-between;
+  gap: 16px;
+}
+.local {
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 480;
+}
+.local svg {
+  color: var(--green);
+  width: 15px;
+}
+.roleGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin: 18px 0 36px;
+}
+.roleChoice {
+  position: relative;
+  justify-content: flex-start;
+  min-height: 98px;
+  padding: 17px 26px 17px 18px;
+  gap: 14px;
+  background: var(--paper);
+  border-radius: 14px;
+  text-align: left;
+  border: 1px solid var(--line);
+  transition: 0.18s ease;
+  white-space: normal;
+}
+.roleChoice .roleArt {
+  width: 54px;
+  height: 54px;
+  filter: drop-shadow(0 5px 6px #0002);
+  transition: transform 0.25s;
+}
+.roleChoice:hover .roleArt {
+  transform: translateY(-3px);
+}
+.roleChoice strong {
+  display: block;
+  font-size: 15px;
+  line-height: 1.28;
+  letter-spacing: -0.022em;
+  font-weight: 615;
+}
+.roleChoice small,
+.caseName small,
+.run small {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.4;
+  margin-top: 5px;
+  letter-spacing: -0.005em;
+}
+.roleChoice i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  right: 13px;
+  top: 13px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--muted) 45%, transparent);
+  justify-content: center;
+}
+.roleChoice[aria-pressed='true'] i {
+  background: var(--key);
+  border-color: var(--key);
+  color: #221315;
+}
+.roleChoice i svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 3.2;
+}
+[data-theme='light'] .roleChoice[aria-pressed='true'] i {
+  color: white;
+}
+.roleChoice:hover,
+.incidentRow:hover {
+  border-color: color-mix(in srgb, var(--muted) 52%, transparent);
+  background: var(--fill);
+}
+.roleChoice[aria-pressed='true'],
+.incidentRow[aria-pressed='true'] {
+  background: linear-gradient(105deg, var(--soft), var(--soft)), var(--paper);
+  border-color: var(--key);
+  box-shadow: 0 0 0 0.25px var(--key);
+}
+.library {
+  display: grid;
+  grid-template-columns: minmax(0, 1.88fr) minmax(350px, 1fr);
+  gap: clamp(24px, 2.5vw, 42px);
+  align-items: start;
+}
+.catalog {
+  min-width: 0;
+}
+.libraryTop h2 small {
+  font: 550 12px var(--mono);
+  border-radius: 6px;
+  padding: 2px 7px;
+  background: var(--fill);
+  border: 1px solid var(--line);
+  color: var(--note);
+}
+.catalogTools {
+  gap: 10px;
+}
+.search,
+.pinFilter {
+  padding: 0 12px;
+  gap: 8px;
+  height: 37px;
+  border-radius: 9px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  color: var(--muted);
+}
+.search:focus-within {
+  border-color: var(--edge);
+}
+.search svg {
+  width: 16px;
+}
+.search input {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  width: 158px;
+  font-size: 13px;
+  outline: none;
+}
+.search input::placeholder {
+  color: var(--dim);
+}
+.pinFilter {
+  width: 38px;
+}
+.pinFilter:hover,
+.filters button:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+.pinFilter[aria-pressed='true'] {
+  border-color: var(--edge);
+  color: var(--accent);
+}
+.pinFilter[aria-pressed='true'] svg,
+.miniPin,
+.pinned svg {
+  fill: currentColor;
+}
+.filters {
+  gap: 5px;
+  margin: 16px 0 18px;
+  padding: 4px;
+  width: max-content;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 10px;
+}
+.filters button {
+  font-size: 12.5px;
+  padding: 7px 15px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-weight: 535;
+}
+.filters button[aria-pressed='true'] {
+  background: #303642;
+  color: white;
+  box-shadow: 0 1px 2px #0002;
+}
+[data-theme='light'] .filters button[aria-pressed='true'] {
+  background: #202939;
+}
+.incidentList {
+  display: grid;
+  gap: 10px;
+}
+.incidentRow,
+.run {
+  display: grid;
+  text-align: left;
+  grid-template-columns: auto minmax(0, 1fr) minmax(105px, 17%) 80px auto;
+  gap: 16px;
+  padding: 15px 19px;
+  border-radius: 13px;
+  align-items: center;
+  min-height: 80px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  white-space: normal;
+}
+.caseIcon {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tint) 12%, transparent);
+  color: var(--tint);
+  border: 1px solid color-mix(in srgb, var(--tint) 16%, transparent);
+}
+.caseIcon svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.75;
+}
+[data-theme='light'] .caseIcon {
+  color: color-mix(in srgb, var(--tint) 66%, #141325);
+}
+.caseName strong,
+.run strong {
+  gap: 7px;
+  font-size: 15px;
+  color: var(--ink);
+  font-weight: 590;
+  letter-spacing: -0.018em;
+  line-height: 1.3;
+}
+.caseName strong svg {
+  width: 13px;
+  height: 13px;
+  color: var(--muted);
+}
+.caseName small b {
+  padding: 0 4px;
+}
+.eta,
+.tier,
+.lastRun,
+.runState,
+.goRun,
+.critical {
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 510;
+}
+.eta {
+  color: var(--note);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.eta svg,
+.goRun svg,
+.lastRun svg {
+  width: 15px;
+  height: 15px;
+}
+.tier {
+  color: var(--green);
+}
+.tier i {
+  width: 6px;
+  height: 6px;
+  display: inline-block;
+  border-radius: 50%;
+  background: currentColor;
+}
+.tier1 {
+  color: var(--gold);
+}
+.tier2 {
+  color: var(--red);
+}
+.rowArrow {
+  width: 17px;
+  height: 17px;
+  color: var(--dim);
+}
+.incidentRow[aria-pressed='true'] .rowArrow {
+  color: var(--accent);
+}
+.detail {
+  position: sticky;
+  top: 18px;
+}
+.brief {
+  --tint: var(--accent);
+  background: var(--paper);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px #03070c14;
+}
+.poster {
+  position: relative;
+  height: clamp(204px, 16.8vw, 258px);
+  overflow: hidden;
+  background-color: var(--fill);
+  background-image:
+    radial-gradient(closest-side, color-mix(in srgb, var(--tint) 28%, transparent), transparent),
+    radial-gradient(color-mix(in srgb, var(--muted) 20%, transparent) 0.95px, transparent 1px),
+    linear-gradient(150deg, color-mix(in srgb, var(--tint) 9%, transparent), #8879e510);
+  background-size:
+    100% 100%,
+    17px 17px,
+    100% 100%;
+  background-position: center;
+  border-bottom: 1px solid var(--line);
+}
+.posterTools {
+  position: absolute;
+  top: 14px;
+  inset-inline: 18px;
+  z-index: 2;
+  gap: 9px;
+  pointer-events: none;
+}
+.posterTools span {
+  font: 550 11px var(--mono);
+  color: var(--note);
+  letter-spacing: 0.04em;
+  margin-right: auto;
+}
+.posterTools button {
+  pointer-events: auto;
+  color: var(--ink);
+  border-radius: 9px;
+  width: 33px;
+  height: 33px;
+  border: 1px solid color-mix(in srgb, var(--muted) 26%, transparent);
+  background: color-mix(in srgb, var(--paper) 65%, transparent);
+}
+.posterTools .pinned {
+  color: var(--accent);
+}
+.posterTools .closeBrief {
+  display: none;
+}
+.coverGraphic {
+  height: 100%;
+  width: 100%;
+  color: color-mix(in srgb, var(--muted) 65%, transparent);
+  overflow: visible;
+}
+.hoverArt {
+  filter: drop-shadow(0 12px 14px #140a2738);
+}
+.briefBody {
+  padding: 24px 25px 25px;
+}
+.tags {
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.critical {
+  font: 600 11px var(--mono);
+  color: var(--red);
+  background: #ff614f15;
+  padding: 4px 7px;
+  border-radius: 5px;
+  gap: 5px;
+}
+.critical svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2;
+}
+.sev2 {
+  color: var(--gold);
+  background: #f79e2718;
+}
+.brief h2 {
+  margin: 17px 0 9px;
+  font-size: clamp(22px, 1.75vw, 28px);
+  line-height: 1.22;
+}
+.brief p,
+.history p,
+.empty p {
+  color: var(--note);
+  font-size: 14px;
+  line-height: 1.62;
+  letter-spacing: -0.005em;
+}
+.goal {
+  margin: 21px 0 24px;
+  padding-top: 21px;
+  border-top: 1px solid var(--line);
+}
+.goal h3 {
+  letter-spacing: -0.018em;
+  margin-bottom: 7px;
+}
+.goal svg {
+  color: var(--accent);
+}
+.launch {
+  width: 100%;
+  height: 46px;
+  font-size: 14px;
+  border-radius: 10px;
+  gap: 10px;
+}
+.launch svg {
+  transition: transform 0.2s;
+}
+.launch:hover svg {
+  transform: translateX(4px);
+}
+.lastRun {
+  margin-bottom: 15px;
+  color: var(--muted);
+}
+.hub .empty {
+  padding: 58px 16px;
+  display: grid;
+  justify-items: center;
+  gap: 13px;
+  text-align: center;
+}
+.hub .empty > svg {
+  width: 33px;
+  height: 33px;
+  color: var(--muted);
+}
+.history > p {
+  margin: 8px 0 25px;
+}
+.history .runs {
+  display: grid;
+}
+.run {
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+.run:last-child {
+  border: 0;
+}
+.run:hover {
+  background: var(--fill);
+}
+.goRun {
+  min-width: 77px;
+  color: var(--accent);
+}
+.runState {
+  color: var(--note);
+}
+.backHub {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 6px 9px;
+  border-radius: 7px;
+  margin-right: 12px;
+}
+.backHub:hover {
+  background: var(--fill);
+  color: var(--ink);
+}
+.top:has(.backHub) .brand {
+  margin-right: 4px;
+}
+.top:has(.backHub) nav {
+  gap: clamp(14px, 1.5vw, 27px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brief .hoverArt {
+    transform-origin: 50% 50%;
+    animation: focusArt 0.36s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  @keyframes focusArt {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.94);
+    }
+  }
+  .briefBody,
+  .pageIn {
+    animation: arrive 0.22s ease-out;
+  }
+}
+@media (max-width: 1240px) {
+  .hubShell {
+    width: 94%;
+  }
+  .roleChoice {
+    gap: 9px;
+    padding: 14px 23px 14px 12px;
+    min-height: 90px;
+  }
+  .roleChoice .roleArt {
+    width: 43px;
+    height: 43px;
+  }
+  .roleChoice strong {
+    font-size: 14px;
+  }
+  .roleChoice small {
+    font-size: 11.5px;
+  }
+  .roleChoice i {
+    right: 9px;
+    top: 9px;
+    width: 14px;
+    height: 14px;
+  }
+  .incidentRow {
+    gap: 12px;
+    grid-template-columns: auto minmax(0, 1fr) 102px 68px auto;
+    padding-inline: 14px;
+  }
+  .library {
+    gap: 22px;
+  }
+  .roleGrid {
+    gap: 11px;
+  }
+  .briefBody {
+    padding: 20px;
+  }
+  .tags {
+    gap: 14px;
+  }
+  .backHub span {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .top:has(.backHub) .tools span,
+  .top:has(.backHub) .tools i {
+    display: none;
+  }
+  .hub .top .brand {
+    margin-right: 16px;
+  }
+  .hub .roleChoice strong {
+    font-size: 13.5px;
+  }
+  .hub .roleChoice small {
+    font-size: 11px;
+  }
+  .roleChoice .roleArt {
+    width: 36px;
+    height: 36px;
+  }
+  .roleGrid {
+    gap: 10px;
+  }
+  .roleChoice {
+    padding-inline: 9px 19px;
+    gap: 7px;
+  }
+  .caseName strong {
+    font-size: 14px;
+  }
+  .caseName small {
+    font-size: 11.5px;
+  }
+  .incidentRow {
+    gap: 10px;
+  }
+  .libraryTop h2 {
+    font-size: 20px;
+  }
+  .search input {
+    width: 117px;
+  }
+  .brief p {
+    font-size: 13.5px;
+  }
+  .caseIcon {
+    height: 39px;
+    width: 39px;
+  }
+  .caseIcon svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+@media (max-width: 900px) {
+  .library {
+    display: block;
+  }
+  .detail {
+    display: none;
+  }
+  .roleGrid {
+    grid-template-columns: repeat(2, 1fr);
+    margin: 14px 0 26px;
+  }
+  .roleChoice {
+    padding: 14px;
+    gap: 10px;
+    min-height: 78px;
+  }
+  .roleChoice .roleArt {
+    width: 42px;
+    height: 42px;
+  }
+  .roleChoice strong {
+    font-size: 14px;
+  }
+  .hub main {
+    padding-top: 25px;
+  }
+  .previewModal {
+    width: min(93%, 420px);
+    border: 0;
+    border-radius: 18px;
+  }
+  .posterTools .closeBrief {
+    display: inline-flex;
+  }
+  .hub nav {
+    gap: 20px;
+    width: auto;
+    order: 0;
+    height: 100%;
+  }
+  .hub .top {
+    padding-top: 0;
+    height: 64px;
+  }
+  .hub .tools span,
+  .hub .tools i {
+    display: none;
+  }
+  .hub nav svg {
+    display: block;
+  }
+  .backHub {
+    margin: 0 1px;
+  }
+  .title .tier {
+    display: none;
+  }
+}
+@media (max-width: 735px) {
+  .hub .top {
+    padding-top: 13px;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .hub nav {
+    order: 4;
+    flex: 1 0 100%;
+    height: 48px;
+    justify-content: flex-start;
+    gap: 27px;
+  }
+  .hub nav button {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .hub .tools {
+    gap: 10px;
+  }
+  .hub .brand {
+    font-size: 20px;
+  }
+  .local {
+    font-size: 11px;
+  }
+  .hub h1 {
+    font-size: 21px;
+  }
+  .run {
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    padding: 13px;
+  }
+  .run .eta,
+  .run .goRun {
+    display: none;
+  }
+  .runState {
+    font-size: 11px;
+  }
+  .runState svg {
+    width: 14px;
+  }
+}
+@media (max-width: 600px) {
+  .hubShell {
+    width: calc(100% - 32px);
+  }
+  .hub .top .brand {
+    margin: 0;
+  }
+  .roleGrid {
+    gap: 9px;
+  }
+  .roleChoice {
+    padding: 14px 12px;
+    gap: 8px;
+    display: grid;
+    justify-items: start;
+    min-height: 110px;
+    align-content: start;
+  }
+  .roleChoice .roleArt {
+    width: 34px;
+    height: 34px;
+  }
+  .roleChoice small {
+    margin-top: 3px;
+  }
+  .roleChoice i {
+    right: 12px;
+    top: 12px;
+  }
+  .roleHeading .local {
+    gap: 4px;
+    font-size: 10.5px;
+  }
+  .roleHeading .local svg {
+    width: 12px;
+  }
+  .roleHeading h1 {
+    font-size: 19px;
+  }
+  .roleHeading {
+    gap: 6px;
+  }
+  .libraryTop {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .catalogTools {
+    width: 100%;
+  }
+  .search,
+  .search input {
+    flex: 1;
+    min-width: 0;
+  }
+  .filters {
+    width: 100%;
+    gap: 1px;
+    margin: 10px 0 14px;
+  }
+  .filters button {
+    flex: 1;
+    padding: 8px 4px;
+    font-size: 11.5px;
+  }
+  .caseName small {
+    font-size: 11.5px;
+  }
+  .caseName strong {
+    font-size: 13px;
+  }
+  .incidentRow {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 13px;
+    min-height: 74px;
+    border-radius: 12px;
+  }
+  .incidentRow .eta,
+  .incidentRow .rowArrow {
+    display: none;
+  }
+  .incidentList {
+    gap: 8px;
+  }
+  .incidentRow .tier {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .incidentRow[aria-pressed='true'] {
+    background: var(--paper);
+    border-color: var(--line);
+    box-shadow: none;
+  }
+  .runState {
+    font-size: 0;
+    gap: 0;
+  }
+  .runState svg {
+    width: 20px;
+    height: 20px;
+  }
+  .caseIcon {
+    height: 36px;
+    width: 36px;
+  }
+  .caseIcon svg {
+    height: 19px;
+    width: 19px;
+  }
+  .briefBody {
+    padding: 18px;
+  }
+  .goal {
+    margin: 15px 0 18px;
+    padding-top: 15px;
+  }
+  .poster {
+    height: clamp(140px, 24dvh, 223px);
+  }
+  .brief h2 {
+    margin-top: 12px;
+  }
+  .backHub {
+    padding: 4px;
+  }
+  .top:has(.backHub) .brand {
+    font-size: 18px;
+  }
+  .top:has(.backHub) .tools {
+    gap: 8px;
+  }
+}
+@media (max-width: 380px) {
+  .hubShell {
+    width: calc(100% - 24px);
+  }
+  .roleChoice {
+    padding: 10px;
+  }
+  .hub .roleChoice strong {
+    font-size: 13px;
+  }
+  .local {
+    font-size: 0 !important;
+  }
+  .local svg {
+    width: 17px !important;
+  }
+  .hub .tools .select > svg:first-child {
+    display: none;
+  }
+  .hub .tools .select select {
+    padding-left: 0;
+  }
+  .filters button {
+    font-size: 10.5px;
+  }
+  .filters {
+    padding-inline: 2px;
+  }
+  .incidentRow {
+    gap: 7px;
+    padding: 10px;
+  }
+}
+
+/* Policy simulations */
+.ops .nodeWire {
+  position: absolute;
+  width: 66%;
+  top: calc(50% - 38px);
+  left: 17%;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--green) 0 5px, transparent 5px 13px);
+  animation: traffic 1s linear infinite;
+}
+.ops .fault .nodeWire {
+  background: repeating-linear-gradient(90deg, var(--accent) 0 5px, transparent 5px 13px);
+}
+@keyframes traffic {
+  to {
+    background-position: 26px 0;
+  }
+}
+.nodes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  padding: 0 12px;
+}
+.node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  white-space: normal;
+}
+.nodeBox {
+  width: 78px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  border-radius: 21px;
+  background:
+    linear-gradient(140deg, color-mix(in srgb, var(--tint) 22%, transparent), transparent), var(--paper);
+  color: var(--tint);
+  border: 1px solid color-mix(in srgb, var(--tint) 60%, transparent);
+  box-shadow:
+    0 6px 0 var(--line),
+    0 16px 26px #0002;
+  position: relative;
+  margin-bottom: 10px;
+  transition: transform 0.2s;
+}
+.node:hover .nodeBox,
+.node.focused .nodeBox {
+  transform: translateY(-4px);
+  border-color: currentColor;
+}
+.nodeBox svg:first-child {
+  height: 36px;
+  width: 36px;
+  stroke-width: 1.6;
+}
+.nodeBox svg + svg {
+  position: absolute;
+  right: -9px;
+  top: -8px;
+  width: 26px;
+  height: 26px;
+  stroke-width: 2;
+  background: var(--paper);
+  border-radius: 50%;
+  padding: 3px;
+}
+.node1 {
+  --tint: #af9cff;
+}
+.node2 {
+  --tint: var(--green);
+}
+.fault .node2 {
+  --tint: var(--red);
+}
+[data-theme='light'] .nodeBox {
+  color: color-mix(in srgb, var(--tint) 66%, #16152a);
+}
+.node small {
+  font: 11px var(--mono);
+  max-width: 100%;
+  min-height: 32px;
+}
+.ops .events {
+  display: flex;
+  gap: 4px;
+}
+.ops .event {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 2px;
+}
+.ops .eventLong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.eventShort {
+  display: none;
+}
+.ops .log {
+  padding-block: 10px;
+  align-items: baseline;
+  white-space: normal;
+  line-height: 1.45;
+}
+.ops .log b {
+  flex-shrink: 0;
+}
+.ops .log span {
+  overflow: visible;
+  text-overflow: clip;
+}
+.ops .logs {
+  max-height: 310px;
+}
+.ops .line {
+  white-space: normal;
+  text-align: left;
+}
+.opTools .select {
+  max-width: 180px;
+}
+.opTools select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.records .tickets {
+  padding-bottom: 6px;
+}
+.records article {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.records article ul {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 0 0 6px;
+  list-style: none;
+  color: var(--note);
+  font: 12px/1.6 var(--mono);
+  overflow-wrap: anywhere;
+}
+.records article .link {
+  margin-top: auto;
+}
+.records .mission {
+  color: var(--note);
+}
+.records .mission strong {
+  color: var(--ink);
+}
+.policies .setting {
+  display: grid;
+  gap: 13px;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.policies .setting small {
+  display: block;
+  line-height: 1.55;
+  margin-top: 5px;
+}
+.choiceSet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.choiceSet button {
+  background: var(--fill);
+  border: 1px solid var(--rule);
+  color: var(--note);
+  font: 12px var(--mono);
+  padding: 9px 12px;
+  border-radius: 8px;
+}
+.choiceSet button:hover {
+  background: var(--hover);
+}
+.choiceSet button[aria-pressed='true'] {
+  border-color: var(--edge);
+  color: var(--accent);
+  background: var(--soft);
+}
+.choiceSet svg {
+  width: 13px;
+  height: 13px;
+}
+.clue {
+  background: var(--fill);
+  padding: 12px 20px;
+  color: var(--note);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.clue .link {
+  margin-left: 3px;
+}
+.policy td,
+.policy th {
+  padding: 12px 14px;
+}
+.policy td:first-child {
+  white-space: normal;
+  min-width: 110px;
+}
+@media (max-width: 1250px) {
+  .ops .event {
+    font-size: 10px;
+  }
+  .opTools .select {
+    max-width: 145px;
+  }
+}
+@media (max-width: 720px), (min-width: 1001px) and (max-width: 1110px) {
+  .ops .eventShort {
+    display: inline;
+  }
+  .ops .eventLong {
+    display: none;
+  }
+  .opTools .select {
+    max-width: 115px;
+  }
+  .opTools {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .ops .bar {
+    height: auto;
+    min-height: 52px;
+  }
+  .ops h2 {
+    white-space: nowrap;
+  }
+  .ops .bar .row {
+    gap: 2px;
+  }
+  .nodeBox {
+    width: 60px;
+    height: 56px;
+    border-radius: 15px;
+  }
+  .nodeBox svg:first-child {
+    width: 26px;
+    height: 26px;
+  }
+  .node {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .node small {
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+  .nodes {
+    padding: 0 4px;
+  }
+  .ops .transport {
+    gap: 8px;
+  }
+  .ops .tabs {
+    gap: 14px;
+  }
+  .policy .bar .row {
+    gap: 12px;
+  }
+  .policy .bar .subtle {
+    font-size: 12px;
+  }
+}
+@media (max-width: 470px) {
+  .opTools svg:first-child,
+  .ops .tabs svg {
+    display: none;
+  }
+  .opTools .select select {
+    padding-left: 4px;
+  }
+  .opTools .select {
+    max-width: 105px;
+  }
+  .ops .bar h2 {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .ops .tabs {
+    gap: 12px;
+  }
+  .ops .tabs button:not(.icon) {
+    font-size: 11.5px;
+  }
+  .policy .bar h2 {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .policy .subtle {
+    gap: 5px;
+  }
+  .policy .bar .row {
+    gap: 9px;
+  }
+  .policies .setting {
+    padding: 16px;
+  }
+  .policy .bar h2 svg {
+    display: none;
+  }
+  .ops .event {
+    min-height: 32px;
+  }
+  .nodeBox {
+    width: 52px;
+    height: 50px;
+  }
+  .nodes {
+    height: 190px;
+  }
+  .intro .title h1 {
+    font-size: 21px;
+  }
+  .intro .title .sev {
+    flex-shrink: 0;
+  }
+}
+@media (min-width: 901px) and (max-height: 865px) {
+  .hub .top {
+    height: 62px;
+  }
+  .hub main {
+    padding-top: 25px;
+  }
+  .roleGrid {
+    margin: 14px 0 24px;
+  }
+  .roleChoice {
+    min-height: 86px;
+    padding-block: 12px;
+  }
+  .poster {
+    height: clamp(154px, 24vh, 206px);
+  }
+  .briefBody {
+    padding: 18px 21px 20px;
+  }
+  .brief h2 {
+    margin-top: 12px;
+    margin-bottom: 6px;
+  }
+  .brief p {
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .goal {
+    margin: 14px 0 17px;
+    padding-top: 14px;
+  }
+  .lastRun {
+    margin-bottom: 10px;
+  }
+  .launch {
+    height: 43px;
+  }
+}
+@media (min-width: 901px) and (max-height: 740px) {
+  .roleChoice {
+    min-height: 78px;
+  }
+  .roleGrid {
+    margin-bottom: 20px;
+  }
+  .poster {
+    height: 148px;
+  }
+  .briefBody {
+    padding: 15px 18px 17px;
+  }
+}
+@media (max-width: 470px) {
+  .ops .nodes {
+    gap: 8px;
+    padding-inline: 8px;
+  }
+  .node small {
+    line-height: 1.45;
+    white-space: normal;
+  }
+}

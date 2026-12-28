@@ -1,0 +1,250 @@
+.hub main > .local {
+  margin-bottom: 14px;
+}
+.learning > .row {
+  margin-bottom: 6px;
+}
+.learning > p,
+.learnGrid p {
+  font-size: 14px;
+  color: var(--note);
+}
+.statsGrid,
+.learnGrid {
+  display: grid;
+  gap: 18px;
+  margin-block: 24px;
+}
+.statsGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.statsGrid .card,
+.learnGrid .card {
+  padding: clamp(16px, 2vw, 30px);
+}
+.statsGrid .card > svg {
+  display: block;
+  color: var(--key);
+  margin-bottom: 18px;
+  width: 21px;
+  height: 21px;
+}
+.statsGrid .card:nth-child(2) > svg {
+  color: var(--violet);
+}
+.statsGrid .card:nth-child(3) > svg {
+  color: var(--green);
+}
+.statsGrid .card:nth-child(4) > svg {
+  color: var(--gold);
+}
+.statsGrid span {
+  color: var(--note);
+  font-size: 13px;
+}
+.statsGrid strong {
+  display: block;
+  font-size: clamp(21px, 2.1vw, 33px);
+  letter-spacing: -0.045em;
+  font-weight: 610;
+  margin-top: 4px;
+}
+.learnGrid {
+  grid-template-columns: 1.15fr 1fr;
+}
+.learnGrid h2,
+.learning > h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.learnGrid p {
+  margin-bottom: 16px;
+}
+.skillLine,
+.reviewRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+  font-size: 14px;
+  width: 100%;
+}
+.skillLine b {
+  font: 600 14px var(--mono);
+}
+.skillLine span,
+.reviewRow span:first-child {
+  flex: 1;
+}
+.skillLine small {
+  color: var(--gold);
+}
+.learning .nextLesson {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background:
+    radial-gradient(
+      ellipse at 105% 0%,
+      color-mix(in srgb, var(--key) 15%, transparent),
+      transparent 65%
+    ),
+    var(--card);
+}
+.nextLesson h3 {
+  font-size: clamp(23px, 2vw, 31px);
+  letter-spacing: -0.04em;
+  margin: 10px 0;
+}
+.nextLesson .eyebrow {
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--key);
+  font-weight: 580;
+}
+.nextLesson button {
+  margin-top: auto;
+}
+.reviewRow {
+  padding: 16px 22px;
+  white-space: normal;
+  text-align: left;
+}
+.reviewRow:hover {
+  background: var(--fill);
+}
+.reviewRow span:not(:first-child) {
+  color: var(--note);
+  font-size: 12px;
+}
+.reviewRow small {
+  display: block;
+  margin-top: 4px;
+}
+.reviewRow:first-child {
+  border: 0;
+}
+.profileSync {
+  padding: 14px;
+  background: var(--fill);
+  border-radius: 10px;
+  display: grid;
+  gap: 10px;
+}
+.profileSync form {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.profileSync summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 580;
+}
+.profileSync summary svg:last-child {
+  margin-left: auto;
+}
+.profileSync[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+.profileSync p {
+  margin-top: 9px;
+  font-size: 13px;
+}
+.profileSync small[role='alert'] {
+  color: var(--red);
+}
+@media (max-width: 1040px) {
+  .hub .brand {
+    margin-right: 18px;
+  }
+  .hub nav {
+    gap: 14px;
+  }
+  .hub nav button {
+    font-size: 13px;
+  }
+  .hub .tools {
+    gap: 9px;
+  }
+  .hub .tools span {
+    display: none;
+  }
+}
+@media (min-width: 736px) and (max-width: 885px) {
+  .hub nav svg {
+    display: none;
+  }
+  .hub .tools .subtle {
+    display: none;
+  }
+  .hub .brand {
+    margin-right: 10px;
+  }
+  .hub .top {
+    gap: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .statsGrid,
+  .learnGrid {
+    gap: 11px;
+    margin-block: 14px;
+  }
+  .statsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .learnGrid {
+    grid-template-columns: 1fr;
+  }
+  .reviewRow span:not(:first-child) {
+    display: none;
+  }
+  .statsGrid .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .statsGrid strong {
+    margin-top: auto;
+  }
+  .statsGrid span {
+    margin-bottom: 7px;
+  }
+  .statsGrid .card > svg {
+    margin-bottom: 10px;
+  }
+  .learning .row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .learning h1 {
+    font-size: 23px;
+  }
+  .learning .row button {
+    padding: 6px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 435px) {
+  .hub nav {
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .hub nav button {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .hub nav svg {
+    display: none;
+  }
+  .profileSync .row {
+    flex-wrap: wrap;
+  }
+  .hub .modal {
+    padding: 18px;
+  }
+}

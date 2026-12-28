@@ -1,0 +1,1333 @@
+/* Console layout */
+.incident .inside summary {
+  color: var(--copy);
+}
+.incident .inside summary:hover {
+  color: var(--ink);
+}
+.incident .calling .avatar {
+  margin-left: 0;
+}
+.incident .opTools select {
+  min-height: 30px;
+}
+.incident .war .roster button:focus-visible {
+  z-index: 2;
+}
+.incident .log {
+  scroll-margin-block: 10px;
+}
+.incident {
+  --map: clamp(166px, 23vh, 288px);
+  --signals: clamp(78px, 10vh, 99px);
+  --space: clamp(12px, 1.65vh, 18px);
+  --rail: clamp(568px, calc(100dvh - 210px), 915px);
+  --blue: #7dbafa;
+  --layer: #101319;
+  --faint: #232936;
+  --copy: #cbd1db;
+  --hairline: 1px solid var(--line);
+  --lift: 0 2px 3px #00000009, 0 8px 18px #00000004;
+}
+[data-theme='light'] .incident {
+  --layer: #f8f9fc;
+  --faint: #e9ecf3;
+  --blue: #2762be;
+  --copy: #3e4c60;
+}
+.incident .shell {
+  width: min(94.2%, 1560px);
+}
+.incident .intro {
+  padding: 24px 0 22px;
+}
+.incident .intro p {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--note);
+}
+.incident .intro h1 {
+  font-size: clamp(23px, 1.85vw, 31px);
+}
+.incident .title {
+  gap: 11px;
+}
+.incident .sev {
+  padding: 4px 7px;
+  border: 0;
+  gap: 6px;
+}
+.incident .sev:not(.solved) {
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+}
+.phase {
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 530;
+  color: var(--gold);
+}
+.phase.monitor {
+  color: var(--green);
+}
+.incident .id {
+  border-left: 1px solid var(--rule);
+  padding-left: 12px;
+  font-size: 11.5px;
+}
+.incident .ctas {
+  gap: 14px;
+}
+.clockBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.clockBox > .icon {
+  height: 34px;
+  width: 34px;
+  color: var(--note);
+  border: var(--hairline);
+  border-radius: 9px;
+  background: var(--card);
+}
+.clockBox .clock {
+  border-radius: 9px;
+  height: 34px;
+  padding: 0 10px;
+  gap: 7px;
+  color: var(--copy);
+  font-size: 13px;
+  background: var(--card);
+  border: var(--hairline);
+}
+.clockBox button:hover {
+  border-color: var(--dim);
+}
+.incident .card,
+.signal {
+  border-radius: 14px;
+  box-shadow: var(--lift);
+}
+.incident .stack {
+  gap: var(--space);
+}
+.incident .card > .bar:not(.pad) {
+  height: 51px;
+  padding-inline: 18px;
+}
+.incident .inspector > .tabs {
+  height: 48px;
+}
+.incident .intro .primary {
+  height: 38px;
+  border-radius: 9px;
+}
+@media (min-width: 1001px) {
+  .incident .workspace {
+    grid-template-columns: minmax(0, 2.12fr) minmax(364px, 1fr);
+    gap: clamp(16px, 1.45vw, 26px);
+  }
+  .incident .simStack {
+    height: var(--rail);
+    display: grid;
+    grid-template-rows: var(--signals) auto minmax(144px, 1fr);
+  }
+  .incident .inspector {
+    display: flex;
+    flex-direction: column;
+  }
+  .incident .inspector > .tabs {
+    flex-shrink: 0;
+  }
+  .incident .inspector :is(.logs, .requests, .tableWrap) {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overscroll-behavior: contain;
+  }
+  .incident .war {
+    height: var(--rail);
+  }
+  .incident .simStack .transport {
+    padding: 10px 16px;
+    min-height: 73px;
+    gap: 14px;
+  }
+  .incident .log {
+    padding: 7px 18px;
+    gap: 14px;
+  }
+  .incident .log b {
+    width: 40px;
+    flex-shrink: 0;
+  }
+  .incident .log time {
+    font-size: 11px;
+  }
+  .incident .event:not([aria-pressed='true']) {
+    background: var(--fill);
+    border-color: var(--rule);
+    color: var(--copy);
+  }
+  .incident .event:hover {
+    border-color: var(--accent);
+  }
+  .incident footer {
+    padding: 15px 0;
+  }
+}
+@media (min-width: 1001px) and (max-height: 830px) {
+  .incident {
+    --rail: clamp(557px, calc(100dvh - 179px), 651px);
+    --map: clamp(154px, 21vh, 181px);
+    --space: 12px;
+    --signals: 74px;
+  }
+  .incident .top {
+    height: 56px;
+  }
+  .incident .intro {
+    padding: 16px 0;
+  }
+  .incident .intro p {
+    margin-top: 4px;
+  }
+  .incident .card > .bar:not(.pad),
+  .incident .inspector > .tabs {
+    height: 44px;
+  }
+  .incident .simStack .transport {
+    padding-block: 8px;
+    min-height: 68px;
+  }
+  .incident .log {
+    padding-block: 5.5px;
+  }
+  .incident .source {
+    height: 49px;
+  }
+  .incident .source .avatar {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1210px) {
+  .incident .shell {
+    width: 96%;
+  }
+  .incident .title {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .incident .title .id,
+  .incident .phase {
+    display: none;
+  }
+  .incident .ctas {
+    gap: 8px;
+  }
+  .incident .workspace {
+    gap: 13px;
+  }
+  .incident .clockBox {
+    gap: 5px;
+  }
+  .incident .intro {
+    gap: 12px;
+  }
+  .incident .simStack .transport {
+    gap: 7px;
+    padding-inline: 12px;
+  }
+}
+/* Detection snapshot */
+.telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space);
+}
+.signal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 4px;
+  position: relative;
+  background: var(--card);
+  border: var(--hairline);
+  padding: 12px clamp(14px, 1.24vw, 21px);
+  min-width: 0;
+  overflow: hidden;
+}
+.signal:hover {
+  border-color: color-mix(in srgb, var(--plot) 68%, var(--line));
+  background: color-mix(in srgb, var(--plot) 3%, var(--card));
+}
+.chart0 {
+  --plot: var(--red);
+}
+.chart1 {
+  --plot: var(--gold);
+}
+.chart2 {
+  --plot: var(--blue);
+}
+.signal strong,
+.reading strong {
+  font-weight: 640;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(22px, 1.86vw, 29px);
+  display: block;
+  line-height: 1.15;
+}
+.signal small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--note);
+  margin-bottom: 7px;
+  letter-spacing: -0.01em;
+  font-size: 12.5px;
+  font-weight: 510;
+}
+.signal small svg {
+  color: var(--plot);
+  width: 15px;
+  height: 15px;
+  stroke-width: 2;
+}
+.spark {
+  height: 43px;
+  min-width: 0;
+  width: clamp(65px, 41%, 148px);
+  color: var(--plot);
+  flex-shrink: 1;
+  overflow: visible;
+  margin-top: 11px;
+}
+.chartDialog h2 svg {
+  color: var(--plot);
+}
+.reading {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.bigTrend {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 150px;
+  margin-bottom: -9px;
+  background: repeating-linear-gradient(
+    0deg,
+    var(--line),
+    var(--line) 1px,
+    transparent 1px,
+    transparent 25%
+  );
+  cursor: crosshair;
+}
+.bigTrend button {
+  width: 6.25%;
+  height: 100%;
+  cursor: crosshair;
+  z-index: 1;
+}
+.spark.large {
+  margin: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.audit {
+  display: grid;
+  gap: 16px;
+  max-height: 55dvh;
+  overflow: auto;
+  padding: 5px 0;
+}
+.audit > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.5;
+  font-size: 13px;
+}
+.audit svg {
+  width: 15px;
+  color: var(--accent);
+}
+.audit time {
+  color: var(--note);
+}
+/* Replay topology */
+.incident .canvas {
+  background-size:
+    18px 18px,
+    100% 100%;
+}
+.incident .nodes {
+  padding: 0 clamp(12px, 2.2vw, 44px);
+  align-items: center;
+  gap: 12px;
+}
+.incident .ops .nodeWire {
+  width: 64%;
+  left: 18%;
+  top: calc(50% - 24px);
+  height: 2px;
+  display: flex;
+  background: none;
+  animation: none;
+}
+.nodeWire div {
+  position: relative;
+  width: 50%;
+  color: var(--violet);
+  background: color-mix(in srgb, currentColor 40%, transparent);
+}
+.nodeWire div:last-child {
+  color: var(--green);
+}
+.fault .nodeWire div:last-child {
+  color: var(--red);
+}
+.nodeWire div:before {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 22px);
+  animation: wireMotion 1.3s linear infinite;
+  filter: drop-shadow(0 0 3px currentColor);
+}
+.nodeWire div:after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--layer);
+  background: currentColor;
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, currentColor 12%, transparent),
+    0 0 16px currentColor;
+}
+@keyframes wireMotion {
+  to {
+    background-position: 44px 0;
+  }
+}
+.incident .node {
+  gap: 6px;
+  color: var(--ink);
+  min-width: 0;
+}
+.incident .node small {
+  width: 100%;
+  min-height: 16px;
+  font: 11px/1.35 var(--mono);
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: var(--note);
+}
+.incident .node strong {
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  margin-top: 10px;
+}
+.incident .node .nodeBox {
+  height: clamp(57px, 7.3vh, 82px);
+  width: clamp(64px, 8.35vh, 94px);
+  margin: 0;
+  box-shadow: none;
+  background: none;
+  border: 0;
+  border-radius: 16px;
+  isolation: isolate;
+  transition: transform 0.22s ease;
+}
+.incident .nodeBox:before {
+  content: '';
+  position: absolute;
+  inset: -54% -80%;
+  z-index: -3;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--tint) 21%, transparent),
+    transparent 92%
+  );
+}
+.incident .nodeBox .deviceGlyph,
+.incident .nodeBox .rack {
+  position: absolute;
+  inset: 0 0 9px 0;
+  border-radius: 15px;
+  border: 1.3px solid color-mix(in srgb, var(--tint) 70%, white 20%);
+  box-shadow:
+    inset 0 2px 2px #fff3,
+    0 3px 4px #02041336;
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--tint) 60%, #263249),
+    color-mix(in srgb, var(--tint) 25%, #182030)
+  );
+  display: grid;
+  place-items: center;
+}
+.incident .nodeBox .rack {
+  transform: translateY(5px);
+  z-index: -1;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--tint) 36%, #223044), #141828 64%);
+}
+.incident .nodeBox .rack:first-child {
+  transform: translateY(10px);
+  z-index: -2;
+}
+.incident .deviceGlyph svg:first-child {
+  width: 55%;
+  height: 69%;
+  stroke-width: 1.65;
+  color: #fff;
+  filter: drop-shadow(0 2px 2px #11142545);
+}
+.incident .nodeBox > svg {
+  position: absolute;
+  right: -11px;
+  top: -10px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  padding: 3px;
+  stroke-width: 2.25;
+  background: var(--card);
+  color: var(--tint);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.incident .node.focused .nodeBox {
+  transform: translateY(-4px);
+  outline: 2px solid var(--tint);
+  outline-offset: 5px;
+}
+.incident .node:hover .nodeBox {
+  transform: translateY(-4px);
+}
+.incident .node.focused strong {
+  color: var(--accent);
+}
+.incident .opTools .select {
+  font-size: 12px;
+}
+.incident .opTools {
+  gap: 14px;
+}
+.incident .timelineTitle b {
+  font-weight: 590;
+  color: var(--copy);
+}
+.incident .transport .event {
+  min-height: 28px;
+}
+.incident .bigplay {
+  background: var(--ink);
+  color: var(--paper);
+}
+.incident .bigplay:hover {
+  background: var(--accent);
+}
+.incident .log.ERROR {
+  background: color-mix(in srgb, var(--red) 7%, transparent);
+  color: var(--red);
+}
+.incident .log time {
+  color: var(--muted);
+}
+/* Incident channel */
+.incident .war .bar {
+  gap: 12px;
+  justify-content: flex-start;
+}
+.incident .war h2 {
+  gap: 9px;
+  font-weight: 630;
+  white-space: nowrap;
+}
+.online {
+  height: 7px;
+  width: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 11%, transparent);
+}
+.roster {
+  display: flex;
+  align-items: center;
+  padding-left: 5px;
+}
+.roster button {
+  display: block;
+  margin-left: -6px;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  position: relative;
+}
+.roster .avatar {
+  height: 25px;
+  width: 25px;
+}
+.roster button:hover,
+.roster .onAir {
+  z-index: 1;
+  transform: translateY(-2px);
+  border-color: var(--green);
+}
+.incident .join {
+  margin-left: auto;
+  flex-shrink: 0;
+  gap: 6px;
+  border-radius: 8px;
+  font-weight: 570;
+}
+.incident .join:not(.hang) {
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 8%, var(--card));
+  border-color: color-mix(in srgb, var(--green) 26%, var(--card));
+}
+.incident .join:hover {
+  filter: brightness(1.1);
+}
+.incident .calling {
+  justify-content: flex-start;
+  gap: 10px;
+  background: color-mix(in srgb, var(--green) 7%, var(--card));
+  color: var(--green);
+}
+.calling .subtle {
+  margin-left: auto;
+}
+.incident .thread {
+  padding: 0 clamp(14px, 1.25vw, 21px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+.incident .threadDate {
+  color: var(--muted);
+  margin: 16px 0 18px;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+}
+.incident .threadDate span {
+  background: var(--rule);
+}
+.incident .bubble {
+  gap: 11px;
+  margin: 0 0 20px;
+}
+.incident .face {
+  margin-top: 3px;
+}
+.incident .face :is(.avatar, .userAvatar) {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+.userAvatar {
+  display: grid;
+  place-items: center;
+  color: #422b6e;
+  background: #d3bfff;
+  font-weight: 680;
+}
+.incident .talking .avatar {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.incident .who {
+  gap: 7px;
+}
+.incident .who time {
+  margin-left: auto;
+  font: 10px var(--mono);
+  color: var(--dim);
+}
+.incident .who .sound {
+  margin-left: 0;
+  width: 21px;
+  height: 21px;
+}
+.incident .who .sound svg {
+  width: 14px;
+  height: 14px;
+}
+.incident .who span {
+  font-size: 11px;
+  letter-spacing: -0.008em;
+  color: var(--muted);
+}
+.incident .who button:first-child,
+.incident .who strong {
+  color: var(--ink);
+  font-size: 13.5px;
+  letter-spacing: -0.015em;
+  font-weight: 650;
+  flex-shrink: 0;
+}
+.incident .who button:first-child:hover {
+  color: var(--accent);
+}
+.incident .words p {
+  color: var(--copy);
+  margin: 2px 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  letter-spacing: -0.003em;
+}
+.incident .self .words p {
+  color: var(--ink);
+}
+.incident .attachment {
+  background: var(--fill);
+  border: 1px solid var(--rule);
+  font-size: 12.5px;
+  min-height: 54px;
+  padding: 8px 11px;
+  width: min(100%, 280px);
+  border-radius: 10px;
+  margin-top: 8px;
+}
+.incident .attachment:hover {
+  border-color: var(--dim);
+}
+.incident .attachIcon {
+  height: 32px;
+  width: 32px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--accent) 10%, var(--card));
+  flex-shrink: 0;
+}
+.incident .attachIcon svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  margin: auto;
+}
+.attachment > span:nth-child(2) {
+  white-space: normal;
+  color: var(--ink);
+}
+.incident .attachment > svg {
+  width: 15px;
+}
+.incident .reactLink,
+.incident .translateLine {
+  font-size: 12px;
+  margin: 5px 11px 0 0;
+  gap: 4px;
+}
+.incident .translateLine {
+  color: var(--blue) !important;
+}
+.incident .reactLink.green {
+  color: var(--green) !important;
+}
+.typing {
+  height: 32px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.typing .avatar {
+  width: 23px;
+  height: 23px;
+}
+.typing div {
+  display: flex;
+  gap: 3px;
+}
+.typing i {
+  background: currentColor;
+  height: 4px;
+  width: 4px;
+  border-radius: 100%;
+  animation: typeBeat 1.1s infinite;
+}
+.typing i:nth-child(2) {
+  animation-delay: 0.14s;
+}
+.typing i:nth-child(3) {
+  animation-delay: 0.28s;
+}
+@keyframes typeBeat {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+.incident .composer {
+  position: relative;
+  padding: 10px 15px 15px;
+  border-top: var(--hairline);
+}
+.latest {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  font-size: 12px;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--paper);
+  right: 12px;
+  box-shadow: 0 4px 10px #0002;
+}
+.latest svg {
+  width: 14px;
+  height: 14px;
+}
+.quickActions {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.quickActions button {
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  font-size: 11.5px;
+  line-height: 1.2;
+  font-weight: 540;
+  letter-spacing: -0.007em;
+  color: var(--copy);
+  gap: 6px;
+}
+.quickActions svg {
+  color: var(--gold);
+  width: 14px;
+  height: 14px;
+}
+.quickActions button:first-child svg {
+  color: var(--green);
+}
+.quickActions button:enabled:hover {
+  border-color: var(--dim);
+  background: var(--hover);
+}
+.incident .composer form {
+  padding: 11px;
+  border-radius: 12px;
+  background: var(--layer);
+  border-color: var(--rule);
+}
+.incident .composer form:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--soft);
+}
+.incident .composer textarea {
+  font-size: 13.5px;
+  min-height: 38px;
+  color: var(--ink);
+}
+.incident .actions {
+  gap: 8px;
+}
+.incident .recipient {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  font-size: 12px;
+}
+.incident .recipient svg:first-child {
+  width: 14px;
+  height: 14px;
+  color: var(--violet);
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+}
+.incident .recipient select {
+  padding: 6px 16px 6px 17px;
+  color: var(--ink);
+}
+.incident .actions small {
+  color: var(--muted);
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+}
+.incident .mic {
+  margin-left: auto;
+}
+.incident .mic svg {
+  width: 18px;
+}
+.incident .submit {
+  margin: 0;
+}
+.incident .submit:disabled {
+  opacity: 0.65;
+}
+.teamPeek {
+  display: none;
+}
+@media (min-width: 1001px) and (max-height: 830px) {
+  .incident .threadDate {
+    margin: 12px 0;
+  }
+  .incident .bubble {
+    margin-bottom: 14px;
+  }
+  .incident .face :is(.avatar, .userAvatar) {
+    width: 31px;
+    height: 31px;
+  }
+  .incident .words p {
+    font-size: 13px;
+    line-height: 1.48;
+  }
+  .incident .attachment {
+    min-height: 48px;
+    padding: 7px 9px;
+  }
+  .incident .composer {
+    padding: 9px 13px 12px;
+  }
+  .incident .composer form {
+    padding: 9px;
+  }
+  .incident .quickActions {
+    margin-bottom: 7px;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .incident .war > .bar {
+    gap: 8px;
+    padding-inline: 14px;
+  }
+  .signal {
+    padding-inline: 12px;
+  }
+  .signal small {
+    font-size: 11.5px;
+    gap: 4px;
+  }
+  .signal small svg {
+    display: none;
+  }
+  .incident .opTools .select {
+    max-width: 135px;
+  }
+}
+@media (max-width: 1000px) {
+  .incident .shell {
+    width: 94%;
+  }
+  .incident .intro {
+    padding: 18px 0 14px;
+  }
+  .incident .intro p {
+    font-size: 13px;
+  }
+  .incident .title {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .incident .workspace {
+    margin-top: 12px;
+  }
+  .incident .ctas {
+    justify-content: flex-end;
+  }
+  .clockBox {
+    margin-right: auto;
+  }
+  .incident .ctas .clock {
+    margin-right: 0;
+  }
+  .incident .clockBox .clock,
+  .clockBox > .icon {
+    height: 32px;
+  }
+  .teamPeek {
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    padding: 10px 13px;
+    min-width: 0;
+  }
+  .teamPeek > span {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    gap: 3px;
+  }
+  .teamPeek strong {
+    font-size: 12px;
+  }
+  .teamPeek small {
+    font-size: 10.5px;
+  }
+  .teamPeek > span > span {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--note);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .teamPeek > .avatar {
+    width: 30px;
+    height: 30px;
+  }
+  .teamPeek > svg:last-child {
+    color: var(--accent);
+    width: 15px;
+  }
+  .teamPeek.pop {
+    position: sticky;
+    top: 7px;
+    z-index: 10;
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+    box-shadow: 0 4px 18px #07081125;
+  }
+  .incident .workspace .side {
+    width: min(calc(100vw - 24px), 445px);
+  }
+  .signal {
+    padding-inline: 12px;
+  }
+  .signal small {
+    font-size: 12px;
+  }
+  .signal small svg {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .incident {
+    --signals: 86px;
+    --space: 11px;
+  }
+  .incident .title .id {
+    display: none;
+  }
+  .incident .phase {
+    font-size: 11px;
+  }
+  .incident .card > .bar:not(.pad) {
+    min-height: 48px;
+    height: auto;
+    padding: 8px 13px;
+  }
+  .incident .opTools {
+    gap: 4px;
+  }
+  .incident .inspector > .tabs {
+    height: 45px;
+  }
+  .incident .nodes {
+    padding-inline: 6px;
+    gap: 6px;
+  }
+  .incident .node strong {
+    font-size: 12px;
+  }
+  .incident .node small {
+    font-size: 10px;
+    min-height: 30px;
+    white-space: normal;
+  }
+  .incident .ops .nodeWire {
+    top: calc(50% - 31px);
+  }
+  .incident .node .nodeBox {
+    width: 55px;
+    height: 55px;
+  }
+  .incident .telemetry {
+    gap: 8px;
+  }
+  .signal {
+    height: var(--signals);
+    padding: 10px 10px 22px;
+    align-items: flex-start;
+    border-radius: 11px;
+  }
+  .signal .spark {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 25px;
+    margin: 0;
+    opacity: 0.93;
+  }
+  .signal small {
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+  .signal strong {
+    font-size: 20px;
+  }
+  .incident .clockBox {
+    gap: 5px;
+  }
+  .incident .clockBox .clock {
+    padding: 0 7px;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .clockBox > .icon {
+    width: 29px;
+  }
+  .incident .ctas .primary {
+    font-size: 11.5px;
+    height: 33px;
+  }
+}
+@media (max-width: 530px) {
+  .incident .title .phase {
+    display: none;
+  }
+  .incident .title h1 {
+    font-size: 21px;
+  }
+  .incident .intro p {
+    font-size: 12.5px;
+  }
+  .incident .intro .ctas {
+    gap: 7px;
+  }
+  .incident .intro {
+    gap: 12px;
+  }
+  .incident .clockBox .clock {
+    border: 0;
+    background: transparent;
+    padding: 0;
+  }
+  .signal small {
+    white-space: normal;
+    line-height: 1.2;
+    font-size: 10.5px;
+  }
+  .incident .war > .bar {
+    min-height: 54px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .roster .avatar {
+    width: 22px;
+    height: 22px;
+  }
+  .incident .war .bar h2 {
+    font-size: 14px;
+  }
+  .incident .attachment {
+    font-size: 12px;
+  }
+  .incident .who span {
+    font-size: 10px;
+  }
+  .incident .face .avatar {
+    width: 30px;
+    height: 30px;
+  }
+  .incident .bubble {
+    gap: 9px;
+  }
+  .incident .words p {
+    font-size: 13px;
+  }
+  .incident .words {
+    min-width: 0;
+  }
+  .incident .side {
+    inset: 8px 8px 60px;
+  }
+  .incident .workspace .side {
+    width: auto;
+  }
+}
+@media (max-width: 380px) {
+  .incident .clockBox > .icon {
+    display: none;
+  }
+  .incident .clockBox .clock svg:first-child {
+    display: none;
+  }
+  .incident .intro .ctas {
+    gap: 5px;
+  }
+  .incident .intro .ctas .primary,
+  .incident .ctas .mobileWar {
+    padding-inline: 6px;
+  }
+  .incident .title h1 {
+    font-size: 19px;
+  }
+  .signal {
+    padding-inline: 7px;
+    height: 91px;
+  }
+  .signal strong {
+    font-size: 18px;
+  }
+  .incident .telemetry {
+    gap: 6px;
+  }
+  .roster .avatar {
+    width: 18px;
+    height: 18px;
+  }
+  .war .join {
+    padding-inline: 7px;
+  }
+  .incident .war .bar {
+    gap: 4px;
+  }
+  .incident .thread {
+    padding-inline: 10px;
+  }
+  .incident .composer {
+    padding-inline: 10px;
+  }
+  .quickActions button {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bubble:last-child,
+  .typing,
+  .teamPeek.pop {
+    animation: arrive 0.19s ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing i,
+  .nodeWire div:before {
+    animation: none;
+  }
+}
+.faultJump {
+  padding: 3px 7px;
+  border-radius: 6px;
+  font: 500 10.5px var(--mono);
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 9%, transparent);
+  gap: 5px;
+}
+.faultJump:hover {
+  background: color-mix(in srgb, var(--red) 16%, transparent);
+}
+.faultJump svg {
+  width: 13px;
+  height: 13px;
+  color: inherit;
+}
+.incident .calling {
+  flex-shrink: 0;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
+}
+.calling .avatar {
+  width: 31px;
+  height: 31px;
+}
+.calling strong {
+  display: block;
+  color: var(--ink);
+  font-size: 12.5px;
+  margin-bottom: 2px;
+}
+.calling small {
+  font-size: 11.5px;
+  color: var(--green);
+}
+.incident .calling > .avatar {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent);
+}
+.incident .calling > .soundWave {
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+}
+.incident .calling.onAir > .soundWave {
+  animation: typeBeat 1s infinite;
+}
+.incident .calling .subtle {
+  margin-left: 0;
+}
+.incident .side.reveal {
+  border-radius: 15px;
+}
+@media (max-width: 740px), (min-width: 1001px) and (max-width: 1130px) {
+  .incident .ops .bar .opTools .select {
+    max-width: 120px;
+  }
+  .incident .ops .bar:has([aria-label='Replay source']) .faultJump {
+    display: none;
+  }
+  .incident .ops .bar h2 {
+    gap: 5px;
+  }
+}
+@media (max-width: 435px) {
+  .incident .ops .bar .opTools .select {
+    max-width: 117px;
+  }
+  .incident .ops .bar:has([aria-label='Replay source']) .opTools .select {
+    max-width: 99px;
+  }
+  .incident .ops .bar h2 > svg {
+    display: none;
+  }
+  .incident .ops .bar h2 .faultJump svg {
+    width: 12px;
+    height: 12px;
+  }
+  .incident .node small {
+    font-size: 9.6px;
+  }
+}
+@media (max-width: 360px) {
+  .incident .ops .bar .opTools .select {
+    max-width: 103px;
+  }
+  .faultJump svg {
+    display: none;
+  }
+}

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env*
+!.env.example
+.data/
+*.log
+test-results/
+playwright-report/
+
+# Local production notes and recordings
+demo/
+*.mp4
+*.webm
+*.wav
+*.srt
+*.sqlite*
