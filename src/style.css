@@ -2547,3 +2547,47 @@ html[data-theme='light'] {
     letter-spacing: -0.04em;
   }
 }
+
+/* The closed control stays compact. The native menu shows both scripts. */
+.teamLanguage {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  border-radius: 6px;
+}
+.teamLanguage b {
+  font-weight: 500;
+  line-height: 1.6;
+  padding: 3px 18px 3px 24px;
+  white-space: nowrap;
+}
+.teamLanguage select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.teamLanguage:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (max-width: 680px) {
+  .tools .teamLanguage > svg:first-child {
+    display: none;
+  }
+  .teamLanguage b {
+    padding-left: 0;
+  }
+}
+@media (max-width: 370px) {
+  .hub .tools .select.teamLanguage > svg:first-child,
+  .tools .teamLanguage > svg:first-child {
+    display: block;
+  }
+  .teamLanguage b {
+    visibility: hidden;
+    width: 38px;
+  }
+}

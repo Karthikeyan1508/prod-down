@@ -37,7 +37,11 @@ test(
     const info = { name: 'trainee', password: randomUUID() }
     const first = await call({ ...info, action: 'create' })
     assert.equal(first.version, 0)
-    const payload = { action: 'save', snapshot: { bookmarks: '["042"]' }, version: 0 }
+    const payload = {
+      action: 'save',
+      snapshot: { bookmarks: '["042"]', lang: JSON.stringify('od-IN') },
+      version: 0,
+    }
     await call(payload, '', 401)
     await call(payload, first.token)
     await call(payload, first.token, 409)
@@ -45,6 +49,7 @@ test(
     assert.deepEqual(login.snapshot, payload.snapshot)
     const second = await call({ ...info, name: 'trainee2', action: 'create' })
     assert.deepEqual(second.snapshot, {})
+    await call({ ...payload, snapshot: { lang: JSON.stringify('xx-IN') } }, second.token, 400)
     await call({ ...payload, snapshot: { bad: 'true' } }, second.token, 400)
     await call({ action: 'logout' }, first.token)
     await call({ action: 'read' }, first.token, 401)

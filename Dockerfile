@@ -14,7 +14,7 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package.json server.mjs accounts.mjs ./
 RUN mkdir -p /app/.data && chown node:node /app/.data
-COPY src/engine.mjs src/incidents.mjs ./src/
+COPY src/engine.mjs src/incidents.mjs src/languages.mjs src/speakers.mjs ./src/
 USER node
 EXPOSE 4173
 CMD ["node","server.mjs"]

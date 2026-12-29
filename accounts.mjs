@@ -1,3 +1,4 @@
+import { supportedLanguage } from './src/languages.mjs'
 import { randomBytes, scrypt, timingSafeEqual, createHash } from 'node:crypto'
 import { promisify } from 'node:util'
 import { DatabaseSync } from 'node:sqlite'
@@ -24,7 +25,7 @@ function valid(data) {
     )
       continue
     if (key === 'role' && [0, 1, 2, 3].includes(item)) continue
-    if (key === 'lang' && ['en-IN', 'kn-IN', 'hi-IN', 'ta-IN'].includes(item)) continue
+    if (key === 'lang' && supportedLanguage(item)) continue
     if (key === 'name' && typeof item === 'string' && item.length <= 28) continue
     if (key === 'selected' && library.some((c) => c.id === item)) continue
     if (!/^run:\d{3}:[0-3]$/.test(key) || !library.some((c) => key.split(':')[1] === c.id)) return false

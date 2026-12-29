@@ -1,28 +1,62 @@
 # ProdDown
 
-**Learn engineering by surviving production.** A local training simulator for the Sarvam Year-End Hackathon, Learn a New Skill track.
+[**Launch the live demo**](https://proddown.onrender.com) · [Local setup](#local-setup) · [Sarvam integrations](#sarvam-integrations)
 
-Choose an engineering role and investigate nine production-style incidents. Reconstruct what happened, change the system, verify recovery and explain the result to your team.
+**Sarvam Year-End Hackathon · Learn a New Skill**
 
-## Start
+A shopper sees ₹899 on the product page and ₹699 at checkout. Your manager wants an update. Can you stop the pricing errors without overloading the catalog?
 
-Use Node.js 24 and npm. On Windows, open `Start ProdDown.cmd` and follow the localhost link it prints. The launcher installs dependencies only when missing and builds the app when no compiled version is present. You can also start from a terminal.
+ProdDown is an incident simulator for students and engineers. Pick a role, investigate a growing outage with four AI teammates, test a fix and explain the recovery. All nine scenarios use fictional records and simulated services.
+
+## Try it in two minutes
+
+1. Open [proddown.onrender.com](https://proddown.onrender.com). You can start as a guest. Allow a moment for the free server to wake up.
+2. Select **Backend developer** and **Stale product prices**, then **Start simulation**.
+3. Pick a team language from the globe menu. Select **Join call**, then **Hands-free**, and allow microphone access. Ask “Priya, which two prices did customers see?” or “Ananya, run the tests.” Text chat also works.
+4. Open **Response** and use the 4× clock to see checkout escalate. Try the temporary cache bypass and check its cost.
+5. In **Patch lab**, run the six tests, change the invalidation policy to `changedKey` and rerun the suite. Open **Report** to dictate a debrief and export your results.
+
+The public demo uses shared Sarvam credits and request limits. Use fictional data. Guest progress stays in your browser. The free host can reset synchronized practice accounts when the service restarts, so export any reports you want to keep.
+
+## Languages
+
+The team supports **10 Indian languages plus English** for conversations, spoken replies and translation.
+
+| Language | Menu label | Language | Menu label |
+| --- | --- | --- | --- |
+| Hindi | हिन्दी | Bengali | বাংলা |
+| Tamil | தமிழ் | Telugu | తెలుగు |
+| Kannada | ಕನ್ನಡ | Malayalam | മലയാളം |
+| Marathi | मराठी | Gujarati | ગુજરાતી |
+| Punjabi | ਪੰਜਾਬੀ | Odia | ଓଡ଼ିଆ |
+
+Change the team language from the dashboard or during a simulation. The selected language guides speech recognition and new replies. Existing messages keep their original language. The **Evidence** panel has a separate customer language for translating English drafts. The interface and engineering controls remain in English.
+
+## Local setup
+
+Install Git, Node.js 24 and npm. Run these commands in a terminal.
 
 ```sh
+git clone https://github.com/Karthikeyan1508/prod-down.git
+cd prod-down
 npm ci
 npm run build
 npm start
 ```
 
-Open [the simulator](http://127.0.0.1:4173). Keep the terminal running. Press Ctrl+C to stop. Run `npm run dev` for live editing instead of `npm start`. After source edits, rebuild for production.
+Open [http://127.0.0.1:4173](http://127.0.0.1:4173). On Windows, you can also open `Start ProdDown.cmd` after cloning. To verify the server, open [the status endpoint](http://127.0.0.1:4173/api/status). It returns `{"configured":false}` without an API key. Stop the server with Ctrl+C. Use `npm run dev` for live editing and rebuild after source changes.
 
-For AI features, copy `.env.example` to `.env.local`, set `SARVAM_API_KEY` and restart Node. An existing environment variable takes precedence. Keep the key on the server. Never put it in a variable beginning with VITE_. The repository includes only the blank template.
+### Enable live Sarvam features locally
 
-Without a key, you can replay every incident, examine the evidence, edit policies and handlers and export a report. Chat uses labeled local hints and English debriefs have a limited keyword fallback. Live voice, translation and OCR require the service.
+1. Copy `.env.example` to `.env.local` in the project root. On Windows use `Copy-Item .env.example .env.local`. On macOS or Linux use `cp .env.example .env.local`.
+2. Set `SARVAM_API_KEY` in that file to your own key, leave the port at 4173 and restart with `npm start`. An existing environment variable takes precedence. Keep the key server-side and out of Git.
+3. Check that `/api/status` returns `{"configured":true}`. Test a live reply from the war room. Microphone access requires localhost or HTTPS.
+
+Without a key, you can replay every incident, examine evidence, edit policies and handlers, run checks and export reports. Chat uses labeled local hints. English debriefs have a limited keyword fallback. Live voice, translation, AI planning, Prism and OCR require the service.
 
 ## Try the two incident paths
 
-1. Choose **Backend developer** and **Stale product prices**. Join the call and enable **Hands-free**. Ask Priya which two prices shoppers saw. Ask Ananya to run the tests. The team can answer in English, Hindi, Kannada and Tamil.
+1. Choose **Backend developer** and **Stale product prices**. Join the call and enable **Hands-free**. Ask Priya which two prices shoppers saw. Ask Ananya to run the tests. Switch languages mid-call to practice a multilingual handoff.
 2. Let checkout escalate, then open **Response**. Try the temporary cache bypass and check its cost. Replay the failing workload, change the invalidation policy in **Patch lab** and rerun the checks. Explain the fix in **Report** and export the review.
 3. Switch to **Database engineer** and **Seat double booking**. Scan the two fictional tickets in **Evidence**, translate the complaint and follow a booking back to its replay. Fix the race in the JavaScript handler and investigate who receives a confirmation email.
 4. Open **My sessions** to resume either run. **Insights** shows your incident history, response times and suggested next exercise.
@@ -41,7 +75,7 @@ Search by incident number, service or topic. Filter by difficulty and use the bo
 
 1. In **Simulator**, choose a workload and inspect the failing result. Rewind, play or step through events. Space toggles playback. The left and right arrows step between events when the page has focus. Select a service on the map to inspect its state.
 2. In **Evidence**, compare the two records and follow their links to the replay. In the booking exercise you can also scan synthetic ticket PDFs and trace booking IDs to writes. Translate the customer complaint or rehearse a reply.
-3. In the **War room**, pick a teammate and choose English, Kannada, Hindi or Tamil. Join a call for spoken replies. Choose **Hands-free** once to enable automatic speech detection. You can also start and stop a single recording, capped at 25 seconds. Outside a call the transcript stays editable. Microphone capture needs localhost or HTTPS and browser permission.
+3. In the **War room**, pick a teammate and select any of the 11 team languages. Join a call for spoken replies. Choose **Hands-free** once to enable automatic speech detection. You can also start and stop a single recording, capped at 25 seconds. Outside a call the transcript stays editable. Microphone capture needs localhost or HTTPS and browser permission.
 4. In **Patch lab**, run the baseline. Change settings directly or edit JSON, run the tests and inspect a failing workload. Compare the original and patched traces. The booking exercise uses a constrained JavaScript editor with example patches.
 5. In **Report**, type or dictate your diagnosis, request feedback and export your report as Markdown. Passing the booking checks and completing the assessment unlocks a follow-up exercise about duplicate confirmation emails.
 
@@ -93,11 +127,12 @@ The opening messages are scripted. All passengers and records are fictional. The
 - `npm test` runs offline engine and server tests, including all available policy combinations.
 - With the production server running and Chrome installed, `npm run test:ui` exercises both themes, navigation, receipts, both patches, the assessment interface with a stubbed score, reload, export and reset. It also runs `npm run test:library` for dashboard navigation, search, bookmarks, difficulty, role isolation, all eight policy exercises and session history. Screenshots are in `.data/review`.
 - `npm run test:room` checks the incident channel, sharing a signal, a failed replay, recovery, saved messages, a restart and mobile layouts with a stubbed direct reply.
+- `npm run test:languages` checks live speech, transcription, translation and teammate replies across all 11 languages on a configured server. Use `npm run test:languages -- te-IN od-IN` for a smaller run. It consumes Sarvam credits.
 - `npm run test:live` checks the six Sarvam products. `npm run test:voice` feeds generated speech to a disposable Chromium profile and checks the browser flow, including the Kannada greeting and the QA response to a failed run. Both call real services and can use credits.
 - `npm run test:bridge` covers assignment, escalation, mitigation, rollback, practice insights and two-browser account sync. Start an isolated server with `PRODDOWN_TEST_MEMORY=1` for this test so temporary accounts are discarded when that server stops.
 - `npm run test:handsfree` uses generated speech in a fake microphone and real Sarvam requests to verify automatic voice turns, a spoken QA assignment and hang-up. This consumes credits.
-- `npm run format` formats the application and tests. The live tests require the configured server and consume Sarvam credits.
+- `npm run format` formats the application and tests.
 
 ## Hosting
 
-The default server listens on loopback. For a local container, build with `docker build -t prod-down .` and run with `docker run --rm -p 127.0.0.1:4173:4173 --env-file .env.local prod-down`. In managed hosting, set `HOST_BIND=0.0.0.0`, the platform's `PORT`, and `PUBLIC_HOST` to the exact hostname without scheme or port. Inject the key through a secret manager. Use HTTPS, authentication or a private preview gate, and per-user quotas before exposing a funded key. The included global rate limit is for a single-user demo. The optional practice login protects saved practice data. AI requests still use a shared server key. Public hosting is outside the local demo setup.
+The default server listens on loopback. For a local container, build with `docker build -t prod-down .` and run with `docker run --rm -p 127.0.0.1:4173:4173 --env-file .env.local prod-down`. In managed hosting, set `HOST_BIND=0.0.0.0`, the platform's `PORT`, and `PUBLIC_HOST` to the exact hostname without scheme or port. Inject the key through a secret manager. The hosted demo has a shared server key and a global request limit. Practice login protects saved sessions only. For sustained public use, add per-user quotas, restrict access to the AI endpoints and configure persistent storage.

@@ -1,10 +1,9 @@
+import { TeamLanguage } from './TeamLanguage'
 import { useEffect, useMemo, useState, useRef, type CSSProperties } from 'react'
 import {
   LayoutGrid,
   History,
   BookOpen,
-  Globe,
-  ChevronDown,
   Sun,
   Moon,
   Search,
@@ -28,17 +27,7 @@ import { Learning, ProfileSync, SyncStatus } from './Learning'
 import { accountName } from './account'
 import { Cover, RoleArt, symbols } from './Illustrations'
 import { library, levels, mission } from './incidents.mjs'
-import {
-  languages,
-  roles,
-  retrieve,
-  save,
-  sessionKey,
-  time,
-  type Lang,
-  type Session,
-  type Incident,
-} from './model'
+import { roles, retrieve, save, sessionKey, time, type Lang, type Session, type Incident } from './model'
 
 const descriptions = [
   'APIs & business logic',
@@ -271,24 +260,13 @@ export function Dashboard({
               <span>Guide</span>
             </button>
             <i />
-            <label className="select">
-              <Globe />
-              <select
-                aria-label="Team language"
-                value={lang}
-                onChange={(e) => {
-                  language(e.target.value as Lang)
-                  save('proddown:lang', e.target.value)
-                }}
-              >
-                {Object.entries(languages).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown />
-            </label>
+            <TeamLanguage
+              value={lang}
+              onChange={(code) => {
+                language(code)
+                save('proddown:lang', code)
+              }}
+            />
             <button
               className="icon themeToggle"
               title={light ? 'Switch to dark mode' : 'Switch to light mode'}

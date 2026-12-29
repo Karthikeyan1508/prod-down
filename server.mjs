@@ -1,3 +1,5 @@
+import { locales, supportedLanguage } from './src/languages.mjs'
+import { speakers } from './src/speakers.mjs'
 import { accounts } from './accounts.mjs'
 import express from 'express'
 import multer from 'multer'
@@ -24,28 +26,20 @@ const text = (s, n = 1000) => {
     throw bad('Enter between 1 and ' + n + ' characters.')
   return s.trim()
 }
-const languages = { 'en-IN': 'English', 'hi-IN': 'Hindi', 'kn-IN': 'Kannada', 'ta-IN': 'Tamil' }
 function lang(l) {
-  if (!Object.hasOwn(languages, l)) throw bad('Unsupported language.')
+  if (!supportedLanguage(l)) throw bad('Unsupported language.')
   return l
 }
 const people = {
-  Meera: ['Engineering manager. Ask for evidence, impact and a concise diagnosis.', 'aparna_en_edtech'],
-  Arjun: [
+  Meera: 'Engineering manager. Ask for evidence, impact and a concise diagnosis.',
+  Arjun:
     'Backend engineer. Explain database observations and guide the investigation with a technical question.',
-    'rohan_en_recovery',
-  ],
-  Priya: [
+  Priya:
     'Support lead. Focus on receipts, empathy and customer updates. Do not invent refunds or actions.',
-    'simran_en_customer',
-  ],
-  Ananya: [
-    'QA engineer. Think about failure modes, edge cases and the actual test results.',
-    'sanchita_en_companion',
-  ],
+  Ananya: 'QA engineer. Think about failure modes, edge cases and the actual test results.',
 }
 function person(p) {
-  if (!Object.hasOwn(people, p)) throw bad('Select a teammate.')
+  if (typeof p !== 'string' || !Object.hasOwn(people, p)) throw bad('Select a teammate.')
   return people[p]
 }
 function caseFrom(body) {
@@ -118,8 +112,8 @@ async function sarvam(path, body, ms = 24000) {
 accounts(app, bad)
 app.get('/api/status', (_, res) => res.json({ configured: !!key }))
 app.post('/api/chat', async ({ body: b }, res) => {
-  const role = person(b.person)[0],
-    language = languages[lang(b.lang)]
+  const role = person(b.person),
+    language = locales[lang(b.lang)].name
   const c = caseFrom(b)
   const facts =
     c.kind === 'tickets'
@@ -136,9 +130,9 @@ app.post('/api/chat', async ({ body: b }, res) => {
     b.person +
     ' in ProdDown, a simulated outage exercise. ' +
     role +
-    ' Speak in ' +
+    ' Always reply in ' +
     language +
-    ' using its native script and English technical terms. Reply in plain text under 55 words. Never invent actions, live access or extra facts. Stick to this exercise. Guide without giving a complete solution unless explicitly asked. ' +
+    ' using its native script, even when earlier turns are in another language. Keep English technical terms, names and identifiers intact. Reply in plain text under 55 words. Never invent actions, live access or extra facts. Stick to this exercise. Guide without giving a complete solution unless explicitly asked. ' +
     'Case INC-' +
     c.id +
     ' ' +
@@ -163,7 +157,15 @@ app.post('/api/chat', async ({ body: b }, res) => {
     temperature: 0.35,
     max_tokens: 420,
   })
-  const reply = text(data.choices?.[0]?.message?.content, 4000).slice(0, 1150)
+  let reply = text(data.choices?.[0]?.message?.content, 4000).slice(0, 1150)
+  // A previous turn can pull a reply into a different script after a language switch.
+  if (!locales[b.lang].script.test(reply) || (b.lang === 'en-IN' && /[\u0900-\u0d7f]/u.test(reply))) {
+    const original = reply.slice(0, 1000)
+    const english = /[\u0900-\u0d7f]/u.test(original)
+      ? await translateText(original, 'auto', 'en-IN')
+      : original
+    reply = await translateText(english, 'en-IN', b.lang)
+  }
   res.json({ text: reply.replace(/^(Meera|Priya|Ananya|Arjun)\s*:\s*/i, '') })
 })
 app.post('/api/crew', async ({ body: b }, res) => {
@@ -173,7 +175,7 @@ app.post('/api/crew', async ({ body: b }, res) => {
   const choices = b.options.map(({ by, label, fact }, index) => ({
     index,
     by,
-    role: person(by)[0],
+    role: person(by),
     tool: text(label, 60),
     result: text(fact, 550),
   }))
@@ -264,6 +266,9 @@ app.post('/api/translate', async ({ body: b }, res) => {
   const input = text(b.text),
     target = lang(b.lang),
     source = b.source ? lang(b.source) : 'auto'
+  res.json({ text: await translateText(input, source, target) })
+})
+async function translateText(input, source, target) {
   const translate = async (s, from, to) =>
     (
       await sarvam('translate', {
@@ -280,32 +285,12 @@ app.post('/api/translate', async ({ body: b }, res) => {
       : source !== 'auto' && source !== 'en-IN' && target !== 'en-IN'
         ? await translate(await translate(input, source, 'en-IN'), 'en-IN', target)
         : await translate(input, source, target)
-  res.json({ text: text(output, 4000) })
-})
+  return text(output, 4000)
+}
 app.post('/api/speak', async ({ body: b }, res) => {
-  const [, flash] = person(b.person),
-    language_code = lang(b.lang)
-  const voices = {
-    'hi-IN': [
-      'kavya_hi_conversational',
-      'amit_hi_conversational',
-      'ritu_hi_customer',
-      'sanchita_hi_edtech',
-    ],
-    'kn-IN': [
-      'chaitra_kn_conversation',
-      'chetan_kn_conversation',
-      'sahana_kn_customer',
-      'spoorthi_kn_customer',
-    ],
-    'ta-IN': [
-      'meenakshi_ta_narration',
-      'vijay_ta_narration',
-      'nila_ta_customer',
-      'thenmozhi_ta_customer',
-    ],
-  }
-  const speaker = voices[language_code]?.[Object.keys(people).indexOf(b.person)] || flash
+  person(b.person)
+  const language_code = lang(b.lang)
+  const speaker = speakers[language_code][b.person]
   const result = await sarvam('text-to-speech', {
     text: text(b.text, 1300),
     language_code,
@@ -325,6 +310,7 @@ app.post('/api/listen', upload, async (req, res) => {
   form.set('file', new Blob([f.buffer], { type: f.mimetype }), 'voice.' + ext)
   form.set('model', 'saaras:v4')
   form.set('mode', 'codemix')
+  if (req.body.lang !== undefined) form.set('language_code', lang(req.body.lang))
   const data = await sarvam('speech-to-text', form)
   if (!data.transcript?.trim()) throw bad('No speech detected. Try again closer to your microphone.')
   res.json({ text: data.transcript.slice(0, 1000) })

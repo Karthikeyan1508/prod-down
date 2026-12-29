@@ -1,3 +1,5 @@
+import { htmlLanguage } from './languages.mjs'
+import { LanguageOptions } from './TeamLanguage'
 import { useState } from 'react'
 import {
   ArrowUpRight,
@@ -21,8 +23,9 @@ const attrs = ['Passenger', 'Booking ID', 'Bus', 'Seat', 'Time', 'Status']
 export function Evidence() {
   const { s, c, update, toast, mark, jump, speak } = useSim()
   const complaint = c.complaint
+  const complaintLanguage = s.lang === 'kn-IN' ? 'en-IN' : s.lang
   const [busy, setBusy] = useState(''),
-    [translated, setTranslated] = useState(''),
+    [translated, setTranslated] = useState<{ lang: Lang; text: string }>(),
     [custom, setCustom] = useState<Scan>()
   const [show, setShow] = useState(-1)
   async function scan(i: number, file?: File) {
@@ -47,10 +50,10 @@ export function Evidence() {
       const data = await post('translate', {
         text: reply ? s.notes : complaint,
         source: reply ? 'en-IN' : 'kn-IN',
-        lang: reply ? s.target : s.lang === 'kn-IN' ? 'en-IN' : s.lang,
+        lang: reply ? s.target : complaintLanguage,
       })
       if (reply) update({ translation: data.text, original: s.notes })
-      else setTranslated(data.text)
+      else setTranslated({ lang: complaintLanguage, text: data.text })
       mark('translation')
     } catch (e) {
       toast((e as Error).message)
@@ -214,12 +217,12 @@ export function Evidence() {
         </div>
         <div className="padded form">
           <strong lang="kn">{complaint}</strong>
-          {translated && <p>{translated}</p>}
+          {translated?.lang === complaintLanguage && (
+            <p lang={htmlLanguage(complaintLanguage)}>{translated.text}</p>
+          )}
           <div className="row">
             <button className="secondary" disabled={!!busy} onClick={() => translate(false)}>
-              {busy === 'translate'
-                ? 'Translating…'
-                : 'Translate to ' + languages[s.lang === 'kn-IN' ? 'en-IN' : s.lang]}
+              {busy === 'translate' ? 'Translating…' : 'Translate to ' + languages[complaintLanguage]}
             </button>
             <button
               className="icon"
@@ -242,16 +245,11 @@ export function Evidence() {
           <div className="row">
             <select
               aria-label="Customer language"
+              disabled={busy === 'reply'}
               value={s.target}
               onChange={(e) => update({ target: e.target.value as Lang, translation: '' })}
             >
-              {Object.entries(languages)
-                .slice(1)
-                .map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
+              <LanguageOptions customer />
             </select>
             <button
               className="secondary"
@@ -262,7 +260,7 @@ export function Evidence() {
             </button>
           </div>
           {s.translation && s.original === s.notes && (
-            <p>
+            <p lang={htmlLanguage(s.target)}>
               {s.translation}{' '}
               <button
                 className="icon"

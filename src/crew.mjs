@@ -8,26 +8,54 @@ export const rolesAtWork = {
   Ananya: 'Run diagnostics',
   Meera: 'Review impact',
 }
+// Recognize teammate names in both native and code-mixed transcripts.
+const names = {
+  Ananya: /\bananya\b|ಅನನ್ಯ|अनन्या|அனன்யா|অনন্যা|అనన్య|അനന്യ|અનન્યા|ਅਨੰਨਿਆ|ਅਨਨਿਆ|ଅନନ୍ୟା/i,
+  Arjun: /\barjun\b|ಅರ್ಜುನ್|अर्जुन|அர்ஜு|অর্জুন|అర్జున్|അർജുൻ|അര്‍ജുന്‍|અર્જુન|ਅਰਜੁਨ|ଅର୍ଜୁନ/i,
+  Priya: /\bpriya\b|ಪ್ರಿಯಾ|प्रिया|பிரியா|প্রিয়া|প্রিয়া|ప్రియా|പ്രിയ|પ્રિયા|ਪ੍ਰਿਆ|ପ੍ਰੀਆ|ପ୍ରିୟା/i,
+  Meera: /\b(meera|mira)\b|ಮೀರಾ|मीरा|மீரா|মীরা|మీరా|മീര|મીરા|ਮੀਰਾ|ମୀରା/i,
+}
+// An assignment needs an action and an object. Merely mentioning a test
+// or a customer in a question should still produce a conversational reply.
+const tasks = {
+  Ananya:
+    /\b(tests?|suite|patch|regressions|diagnostics|workloads)\b|ಟೆಸ್ಟ್|ಪರೀಕ್ಷೆ|टेस्ट|परीक्षण|चाचण|சோதனை|டெஸ்ட்|পরীক্ষা|টেস্ট|టెస్ట్|పరీక్ష|ടെസ്റ്റ്|പരിശോധന|ટેસ્ટ|પરીક્ષણ|ਟੈਸਟ|ਜਾਂਚਾਂ|ଟେଷ୍ଟ|ପରୀକ୍ଷା/i,
+  Arjun:
+    /\b(requests?|traces?|logs?|failure)\b|ಲಾಗ್|ಲೋಗ್|लॉग|अनुरोध|विनंती|பதிவு|லாக்|লগ|অনুরোধ|లాగ్|అభ్యర్థన|ലോഗ്|ലോഗു|લોગ|લૉગ|ਲੌਗ|ਲਾਗ|ଲଗ୍|ଲଗଗୁଡ଼ିକ/i,
+  Priya:
+    /\b(reports?|complaints?|customers?|tickets?)\b|ದೂರು|शिकायत|तक्रार|புகார்|অভিযোগ|ఫిర్యాదు|പരാതി|ફરિયાદ|ਸ਼ਿਕਾਇਤ|ਸ਼ਿਕਾਇਤ|ଅଭିଯୋଗ/i,
+  Meera:
+    /\b(impact|risk|mitigation|blast radius)\b|ಪರಿಣಾಮ|असर|प्रभाव|परिणाम|பாதிப்ப|প্রভাব|ప్రభావ|ആഘാതം|പ്രഭാവം|અસર|ਅਸਰ|ਪ੍ਰਭਾਵ|ପ୍ରଭାବ/i,
+}
+const actions = {
+  Ananya: /\b(run|rerun|replay|verify|retest)\b/i,
+  Arjun: /\b(trace|investigate|inspect|check)\b/i,
+  Priya: /\b(check|review|count|triage)\b/i,
+  Meera: /\b(check|review|assess|estimate)\b/i,
+}
+const nativeActions = [
+  /ಮಾಡಿ|ಓಡಿಸಿ|ಚಲಾಯಿಸಿ|ಪರಿಶೀಲಿಸಿ/,
+  /करो|करें|चला[ओइ]|देखो|देखें|जाँचो|जांचें|करा|चालवा|तपासा|पहा/,
+  /செய்|நடத்து|இயக்கு|பார்|சரிபார்/,
+  /করুন|করো|চালান|চালাও|দেখুন|দেখো/,
+  /చేయండి|చూడు|చూడండి|తనిఖీ చేయి|నడపండి|పరిశీలించండి/,
+  /ചെയ്യൂ|ചെയ്യുക|നടത്തൂ|നടത്തുക|പരിശോധിക്കൂ|പരിശോധിക്കുക|നോക്കൂ/,
+  /કરો|ચલાવો|તપાસો|જુઓ/,
+  /ਕਰੋ|ਚਲਾਓ|ਦੇਖੋ|ਜਾਂਚੋ|ਵੇਖੋ/,
+  /କରନ୍ତୁ|ଚଲାନ୍ତୁ|ଦେଖନ୍ତୁ|ଯାଞ୍ଚ କର/,
+]
+const negative =
+  /\b(don't|don’t|do not|not|stop|never|avoid)\b|ಬೇಡ|ಬೇಡಿ|मत |नहीं|नका|नको|வேண்டாம்|வேண்டா|ாதே|করবেন না|করো না|চালাবেন না|দেখবেন না|వద్దు|కండి|വേണ്ട|രുത്|નહીં|ન કરો|ન ચલાવો|ન તપાસો|ਨਾ ਕਰੋ|ਨਾ ਚਲਾਓ|ਨਾ ਦੇਖੋ|ਨਾ ਵੇਖੋ|କରନ୍ତୁ ନାହିଁ|ନାହିଁ/i
+
 // Named requests can dispatch only read-only checks, never a release or rollback.
 export function routeRequest(message, fallback) {
-  const names = {
-    Ananya: /\bananya\b|ಅನನ್ಯ|अनन्या|அனன்யா/i,
-    Arjun: /\barjun\b|ಅರ್ಜುನ್|अर्जुन|அர்ஜு/i,
-    Priya: /\bpriya\b|ಪ್ರಿಯಾ|प्रिया|பிரியா/i,
-    Meera: /\bmeera\b|\bmira\b|ಮೀರಾ|मीरा|மீரா/i,
-  }
-  const by = Object.keys(names).find((n) => names[n].test(message.slice(0, 48))) || fallback
-  const tasks = {
-    Ananya:
-      /\b(run|rerun|replay|verify|retest)\b.{0,40}\b(test|tests|suite|patch|regressions|diagnostics|workloads)\b|ಟೆಸ್ಟ್ ಮಾಡಿ|टेस्ट करो|சோதனை செய்/i,
-    Arjun:
-      /\b(trace|investigate|inspect|check)\b.{0,40}\b(requests?|traces?|logs?|failure)\b|ಲಾಗ್ ಪರಿಶೀಲಿಸಿ|लॉग देखो|பதிவுகளை பார்/i,
-    Priya:
-      /\b(check|review|count|triage)\b.{0,40}\b(reports?|complaints?|customers?|tickets?)\b|ದೂರುಗಳನ್ನು ಪರಿಶೀಲಿಸಿ|शिकायतें देखो|புகார்களை பார்/i,
-    Meera:
-      /\b(check|review|assess|estimate)\b.{0,40}\b(impact|risk|mitigation|blast radius)\b|ಪರಿಣಾಮ ಪರಿಶೀಲಿಸಿ|असर देखो|பாதிப்பை பார்/i,
-  }
-  const assign = tasks[by]?.test(message) && !/\b(don't|not|stop|never|avoid)\b/i.test(message)
+  const line = message.normalize('NFC').replace(/\s+/g, ' ')
+  const by = Object.keys(names).find((n) => names[n].test(line.slice(0, 48))) || fallback
+  const assign =
+    Object.hasOwn(tasks, by) &&
+    !negative.test(line) &&
+    tasks[by].test(line) &&
+    (actions[by].test(line) || nativeActions.some((re) => re.test(line)))
   return { by, assign }
 }
 export function crewKey(s) {

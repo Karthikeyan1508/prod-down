@@ -102,6 +102,7 @@ export function Report() {
         const form = new FormData()
         form.set('file', new Blob(chunks, { type: mic.mimeType }), 'response.webm')
         try {
+          form.set('lang', s.lang)
           const result = await post('listen', form)
           if (mounted.current) update({ answer: (s.answer + ' ' + result.text).trim().slice(0, 2200) })
         } catch (e) {

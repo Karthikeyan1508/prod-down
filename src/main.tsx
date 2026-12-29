@@ -1,3 +1,4 @@
+import { TeamLanguage } from './TeamLanguage'
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { setEntry, accountName } from './account'
 import { createRoot } from 'react-dom/client'
@@ -7,8 +8,6 @@ import {
   Sun,
   Activity,
   BookOpen,
-  Globe,
-  ChevronDown,
   SquareCode,
   FileStack,
   ChartNoAxesColumn,
@@ -398,24 +397,14 @@ function Workspace({
                 <span>Guide</span>
               </button>
               <i />
-              <label className="select">
-                <Globe />
-                <select
-                  aria-label="Team language"
-                  value={s.lang}
-                  onChange={(e) => {
-                    update({ lang: e.target.value as Lang })
-                    toast('Teammate replies will use ' + languages[e.target.value as Lang] + '.')
-                  }}
-                >
-                  {Object.entries(languages).map(([k, v]) => (
-                    <option key={k} value={k}>
-                      {v}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown />
-              </label>
+              <TeamLanguage
+                value={s.lang}
+                onChange={(code) => {
+                  stop()
+                  update({ lang: code })
+                  toast('Teammate replies will use ' + languages[code] + '.')
+                }}
+              />
               <button
                 className="icon themeToggle"
                 title={light ? 'Switch to dark mode' : 'Switch to light mode'}

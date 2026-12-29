@@ -1,3 +1,4 @@
+import { locales } from './languages.mjs'
 import { getEntry, setEntry, accountName } from './account'
 import { createContext, useContext, useEffect } from 'react'
 import { broken, noisy, simulate } from './engine.mjs'
@@ -22,7 +23,9 @@ export function save(key: string, value: unknown) {
     return false
   }
 }
-export const languages = { 'en-IN': 'English', 'kn-IN': 'ಕನ್ನಡ', 'hi-IN': 'हिन्दी', 'ta-IN': 'தமிழ்' }
+export const languages = Object.fromEntries(
+  Object.entries(locales).map(([code, locale]) => [code, locale.label]),
+) as Record<Lang, string>
 export const team = {
   Meera: 'Engineering Manager',
   Arjun: 'Backend Engineer',
@@ -30,7 +33,7 @@ export const team = {
   Ananya: 'QA Engineer',
 }
 export type Name = keyof typeof team
-export type Lang = keyof typeof languages
+export type Lang = keyof typeof locales
 export type Page = 'Simulator' | 'Evidence' | 'Patch lab' | 'Report'
 export type Panel = 'System logs' | 'Database' | 'API requests'
 export type Message = {

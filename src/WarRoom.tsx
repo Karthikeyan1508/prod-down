@@ -1,3 +1,4 @@
+import { htmlLanguage } from './languages.mjs'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowDown,
@@ -46,25 +47,28 @@ function backup(by: Name, msg: string, stage: number) {
 }
 function Bubble({ message: m }: { message: Message }) {
   const { go, speak, speaking, stop, s, c, toast, update, checks, results } = useSim()
-  const [translated, setTranslated] = useState(''),
+  const [translation, setTranslation] = useState<{ lang: string; text: string }>(),
     [busy, setBusy] = useState(false)
   const lang = m.lang || 'en-IN',
     target = s.lang === lang ? 'en-IN' : s.lang
-  useEffect(() => setTranslated(''), [target, m.id])
+  const translated = translation?.lang === target ? translation.text : ''
+  useEffect(() => setTranslation(undefined), [target, m.id])
   const me = m.by === 'You',
     msg = translated || m.text
   const name = me ? s.name : m.by
   const active = speaking === msg
   async function translate() {
     if (translated) {
-      setTranslated('')
+      setTranslation(undefined)
       return
     }
     setBusy(true)
     try {
-      setTranslated(
-        (await post('translate', { text: m.text.slice(0, 1000), source: lang, lang: target })).text,
-      )
+      setTranslation({
+        lang: target,
+        text: (await post('translate', { text: m.text.slice(0, 1000), source: lang, lang: target }))
+          .text,
+      })
     } catch (e) {
       toast((e as Error).message)
     } finally {
@@ -111,7 +115,7 @@ function Bubble({ message: m }: { message: Message }) {
             </button>
           )}
         </div>
-        <p>{msg}</p>
+        <p lang={htmlLanguage(translated ? target : lang)}>{msg}</p>
         {m.agent && (
           <small className="agentTag">
             <Radio />
@@ -433,6 +437,7 @@ export function WarRoom({ onReady }: { onReady: (f: (name: Name, text: string) =
         try {
           const form = new FormData()
           form.append('file', new Blob(chunks, { type: recorder.mimeType }), 'voice.webm')
+          form.set('lang', s.lang)
           const result = await post('listen', form)
           if (token.current !== id) return
           if (live.current) await send(s.person, result.text)

@@ -114,6 +114,7 @@ export function useCall(
           try {
             const form = new FormData()
             form.append('file', toWave(event, rate), 'turn.wav')
+            form.set('lang', latest.s.lang)
             const result = await post('listen', form, ctrl.signal)
             if (ctrl.signal.aborted) return
             const text = String(result.text || '').trim()

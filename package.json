@@ -9,6 +9,7 @@
     "test:ui": "node test/browser.mjs && node test/library.mjs",
     "test:room": "node test/room.mjs",
     "test:library": "node test/library.mjs",
+    "test:languages": "node test/languages-live.mjs",
     "test:live": "node test/live.mjs",
     "test:handsfree": "node test/handsfree.mjs",
     "test:bridge": "node test/bridge.mjs",
