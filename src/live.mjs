@@ -5,7 +5,7 @@ export const playbooks = {
     'Bypass price cache',
     'Catalog reads double while the cache is bypassed.',
     'Checkout reconciliation',
-    'Cart totals now disagree with the storefront.',
+    'Customers see one price on the product page and another at checkout.',
     'shoppers',
     12,
   ],
@@ -145,12 +145,12 @@ function sample(l, force = false) {
 export function logLive(s, event) {
   return { ...s, activity: [...s.activity.slice(-79), { at: s.elapsed, event }] }
 }
-function ping(s, by, text, topic = 'impact') {
+function ping(s, by, text, topic = 'impact', tone) {
   const seq = s.seq + 1
   const keep = s.pending.filter(
     (m) => m.topic !== topic && !['idle', 'intro', 'resume', 'explore', 'edit'].includes(m.topic),
   )
-  return { ...s, seq, pending: [...keep.slice(-3), { id: seq, by, text, topic }] }
+  return { ...s, seq, pending: [...keep.slice(-3), { id: seq, by, text, topic, tone }] }
 }
 function invalidate(s, l) {
   return {
@@ -222,11 +222,15 @@ export function advance(s, c) {
         (c.severity === 2 ? 'I’m raising this to SEV 1. ' : 'I’m paging the next on-call engineer. ') +
           effect +
           ' What’s the containment plan?',
+        'impact',
+        'urgent',
       )
     return ping(
       changed,
       'Arjun',
       downstream + ' is now degraded. ' + effect + ' Can we apply the runbook while we test?',
+      'impact',
+      'urgent',
     )
   }
   if (!l.held && !l.canary && l.age - l.lastPost >= 90 && l.age % 90 === 0 && l.age <= 360)
@@ -288,6 +292,7 @@ export function command(s, c, action) {
         downstream +
         ' is degrading. Roll back now or the guard will stop it in 20 seconds.',
       'action',
+      'urgent',
     )
   }
   if (action === 'rollback' && l.canary) {

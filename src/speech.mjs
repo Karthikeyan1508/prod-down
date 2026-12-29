@@ -37,8 +37,7 @@ export class TurnDetector {
     }
   }
 }
-export function toWave(frames, rate) {
-  const n = frames.reduce((n, f) => n + f.length, 0)
+export function waveBuffer(n, rate) {
   const buffer = new ArrayBuffer(44 + 2 * n)
   const data = new DataView(buffer)
   function tag(i, s) {
@@ -56,6 +55,12 @@ export function toWave(frames, rate) {
   data.setUint16(34, 16, true)
   tag(36, 'data')
   data.setUint32(40, n * 2, true)
+  return buffer
+}
+export function toWave(frames, rate) {
+  const n = frames.reduce((n, f) => n + f.length, 0)
+  const buffer = waveBuffer(n, rate)
+  const data = new DataView(buffer)
   let i = 44
   for (const f of frames)
     for (const v of f) {

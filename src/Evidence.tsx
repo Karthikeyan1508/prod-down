@@ -9,6 +9,7 @@ import {
   Languages,
   ScanLine,
   Volume2,
+  Square,
   Upload,
   Bus,
   LoaderCircle,
@@ -21,7 +22,19 @@ import { useSim, languages, post, type Lang, type Scan } from './model'
 import { Records } from './Operations'
 const attrs = ['Passenger', 'Booking ID', 'Bus', 'Seat', 'Time', 'Status']
 export function Evidence() {
-  const { s, c, update, toast, mark, jump, speak } = useSim()
+  const { s, c, update, toast, mark, jump, speak, speaking, preparing, stop } = useSim()
+  function playback(text: string, lang: Lang, label: string) {
+    const active = speaking === text
+    return (
+      <button
+        className="icon"
+        title={active ? 'Stop voice' : label}
+        onClick={() => (active ? stop() : speak(text, 'Priya', lang))}
+      >
+        {active ? preparing ? <LoaderCircle className="spin" /> : <Square /> : <Volume2 />}
+      </button>
+    )
+  }
   const complaint = c.complaint
   const complaintLanguage = s.lang === 'kn-IN' ? 'en-IN' : s.lang
   const [busy, setBusy] = useState(''),
@@ -224,13 +237,7 @@ export function Evidence() {
             <button className="secondary" disabled={!!busy} onClick={() => translate(false)}>
               {busy === 'translate' ? 'Translating…' : 'Translate to ' + languages[complaintLanguage]}
             </button>
-            <button
-              className="icon"
-              title="Play complaint"
-              onClick={() => speak(complaint, 'Priya', 'kn-IN')}
-            >
-              <Volume2 />
-            </button>
+            {playback(complaint, 'kn-IN', 'Play complaint')}
           </div>
           <label>
             Draft a customer update in English
@@ -261,14 +268,7 @@ export function Evidence() {
           </div>
           {s.translation && s.original === s.notes && (
             <p lang={htmlLanguage(s.target)}>
-              {s.translation}{' '}
-              <button
-                className="icon"
-                title="Play translation"
-                onClick={() => speak(s.translation, 'Priya', s.target)}
-              >
-                <Volume2 />
-              </button>
+              {s.translation} {playback(s.translation, s.target, 'Play translation')}
             </p>
           )}
           <small>Practice only. Translation uses Sarvam. No customer receives this message.</small>

@@ -69,7 +69,7 @@ test('An explicit QA replay remains queued across a new severity while the bridg
   assert.equal(escalated.pending[0].id, posted.pending[0].id)
   assert.equal(escalated.pending[0].assigned, true)
   assert.match(escalated.pending[0].text, /independent replay/)
-  assert.ok(escalated.pending.some((m) => m.topic === 'impact'))
+  assert.ok(escalated.pending.some((m) => m.topic === 'impact' && m.tone === 'urgent'))
 })
 test('Spoken and typed assignments are limited to read-only checks', () => {
   assert.deepEqual(routeRequest('Ananya, can you run the tests?', 'Meera'), {
@@ -102,6 +102,7 @@ test('A failed test requires an explicit canary. The rollback guard always stops
   assert.equal(failed.live.canary, 0)
   const canary = command(failed, c, 'canary')
   assert.equal(rank(canary.live), 3)
+  assert.equal(canary.pending.at(-1).tone, 'urgent')
   assert.equal(command(canary, c, 'rollback').live.canary, 0)
   assert.equal(run(canary, c, 19).live.canary, 1)
   assert.equal(run(canary, c, 20).live.canary, 0)
@@ -112,6 +113,7 @@ test('A failed test requires an explicit canary. The rollback guard always stops
     c,
   )
   assert.ok(done.live.closed)
+  assert.equal(done.pending.find((m) => m.topic === 'recovery')?.tone, 'relieved')
   assert.equal(done.live.canary, 0)
   assert.equal(rank(done.live), 0)
   assert.equal(readings(c, done, Array(16).fill(75), 0, '%').at(-1), 0)

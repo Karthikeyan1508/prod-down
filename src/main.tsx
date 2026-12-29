@@ -167,11 +167,13 @@ function Workspace({
   const [focus, select] = useState(-1),
     [notice, notify] = useState(''),
     [speaking, voice] = useState(''),
+    [preparing, prepare] = useState(false),
     [drawer, show] = useState(false),
     [epoch, reset] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null),
     timer = useRef(0),
     audio = useRef<HTMLAudioElement | null>(null),
+    pendingSpeech = useRef<AbortController | null>(null),
     seq = useRef(0),
     sending = useRef<(p: Name, t: string) => void>(() => {})
   const update = useCallback((d: Partial<Session>) => set((old) => change(old, d, c)), [c])
@@ -238,6 +240,7 @@ function Workspace({
   useEffect(
     () => () => {
       seq.current++
+      pendingSpeech.current?.abort()
       if (audio.current) {
         audio.current.pause()
         URL.revokeObjectURL(audio.current.src)
@@ -276,6 +279,9 @@ function Workspace({
   }
   function stop() {
     seq.current++
+    pendingSpeech.current?.abort()
+    pendingSpeech.current = null
+    prepare(false)
     if (audio.current) {
       audio.current.pause()
       URL.revokeObjectURL(audio.current.src)
@@ -283,13 +289,17 @@ function Workspace({
     }
     voice('')
   }
-  async function speak(t: string, person: Name, lang: Lang) {
+  async function speak(t: string, person: Name, lang: Lang, tone?: Message['tone']) {
     stop()
     const id = seq.current
+    const controller = new AbortController()
+    pendingSpeech.current = controller
+    prepare(true)
     voice(t)
     try {
-      const blob = await post('speak', { text: t, person, lang })
+      const blob = await post('speak', { text: t, person, lang, tone }, controller.signal)
       if (id !== seq.current) return
+      pendingSpeech.current = null
       const player = (audio.current = new Audio(URL.createObjectURL(blob)))
       player.onended = () => {
         if (seq.current === id) stop()
@@ -301,6 +311,7 @@ function Workspace({
         }
       }
       await player.play()
+      if (seq.current === id) prepare(false)
     } catch (e) {
       if (seq.current === id) {
         stop()
@@ -357,6 +368,7 @@ function Workspace({
         speak,
         stop,
         speaking,
+        preparing,
         sendTo: (p, t) => {
           show(true)
           sending.current(p, t)

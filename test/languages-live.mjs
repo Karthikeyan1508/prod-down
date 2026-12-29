@@ -11,9 +11,15 @@ async function post(api, body) {
     method: 'POST',
     headers: { 'X-ProdDown': '1', ...(!form && { 'Content-Type': 'application/json' }) },
     body: form ? body : JSON.stringify(body),
-    signal: AbortSignal.timeout(36000),
+    signal: AbortSignal.timeout(api === 'speak' ? 120000 : 36000),
   })
   if (!res.ok) throw Error(api + ' ' + res.status + ' ' + (await res.text()).slice(0, 125))
+  if (api === 'speak' && process.env.CHECK_EXPRESSIVE === '1')
+    assert.equal(
+      res.headers.get('X-ProdDown-Voice'),
+      'expressive',
+      'Expected expressive speech for ' + body.person,
+    )
   return api === 'speak' ? res.blob() : res.json()
 }
 for (const lang of codes) {

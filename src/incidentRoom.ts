@@ -428,8 +428,8 @@ function modify(s: Session, d: Partial<Session>, c: Incident): Session {
             ? 'Six schedules, six correct results. Just one matching email in each replay.'
             : 'All ' +
               r.total +
-              ' workloads passed on that patch. I can’t reproduce the original failure anymore.',
-        { positive: true },
+              ' tests passed. I can’t reproduce the original failure anymore.',
+        { positive: true, tone: 'relieved' },
       )
       return enqueue(
         next,
@@ -438,7 +438,7 @@ function modify(s: Session, d: Partial<Session>, c: Incident): Session {
         follow
           ? 'Walk us through the race in the report before we move on to notifications.'
           : 'I’m closing the incident. What changed, and how would you catch it earlier next time?',
-        { link: 'Report' },
+        { link: 'Report', tone: follow ? undefined : 'relieved' },
       )
     }
     let intro = r.count + ' of ' + r.total + ' passed. '

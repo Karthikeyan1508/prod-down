@@ -52,6 +52,8 @@ Open [http://127.0.0.1:4173](http://127.0.0.1:4173). On Windows, you can also op
 2. Set `SARVAM_API_KEY` in that file to your own key, leave the port at 4173 and restart with `npm start`. An existing environment variable takes precedence. Keep the key server-side and out of Git.
 3. Check that `/api/status` returns `{"configured":true}`. Test a live reply from the war room. Microphone access requires localhost or HTTPS.
 
+For expressive voices, set `SARVAM_TTS_MODEL` to the model ID from your private Sarvam access instructions, then restart the server. Leave it blank to use the standard voices. Keep the ID in server settings and out of Git. If access expires, ProdDown switches to the standard voices automatically.
+
 Without a key, you can replay every incident, examine evidence, edit policies and handlers, run checks and export reports. Chat uses labeled local hints. English debriefs have a limited keyword fallback. Live voice, translation, AI planning, Prism and OCR require the service.
 
 ## Try the two incident paths
@@ -115,7 +117,7 @@ The Acorn interpreter in `src/engine.mjs` accepts a constrained JavaScript gramm
 | --- | --- |
 | Saaras v4 | Code-mixed microphone transcription for chat and debriefs |
 | Sarvam 105B Conversations | Role-specific questions and guidance based on the current session |
-| Bulbul v4 Flash | Distinct voices for Meera, Arjun, Priya and Ananya |
+| Sarvam's latest TTS model | Four AI teammates speak in the selected language. Escalations sound urgent and confirmed fixes bring relief. |
 | Document AI | Asynchronous PDF and image parsing, with field matching performed locally |
 | Mayura v1 | Complaint, team message and customer draft translation |
 | Prism | Five rubric scores for the explanation. The simulator checks the code separately. |
@@ -127,7 +129,7 @@ The opening messages are scripted. All passengers and records are fictional. The
 - `npm test` runs offline engine and server tests, including all available policy combinations.
 - With the production server running and Chrome installed, `npm run test:ui` exercises both themes, navigation, receipts, both patches, the assessment interface with a stubbed score, reload, export and reset. It also runs `npm run test:library` for dashboard navigation, search, bookmarks, difficulty, role isolation, all eight policy exercises and session history. Screenshots are in `.data/review`.
 - `npm run test:room` checks the incident channel, sharing a signal, a failed replay, recovery, saved messages, a restart and mobile layouts with a stubbed direct reply.
-- `npm run test:languages` checks live speech, transcription, translation and teammate replies across all 11 languages on a configured server. Use `npm run test:languages -- te-IN od-IN` for a smaller run. It consumes Sarvam credits.
+- `npm run test:languages` checks live speech, transcription, translation and teammate replies across all 11 languages on a configured server. Use `npm run test:languages -- te-IN od-IN` for a smaller run. Set `CHECK_EXPRESSIVE=1` to fail the check if a voice uses the standard fallback. These checks consume Sarvam credits.
 - `npm run test:live` checks the six Sarvam products. `npm run test:voice` feeds generated speech to a disposable Chromium profile and checks the browser flow, including the Kannada greeting and the QA response to a failed run. Both call real services and can use credits.
 - `npm run test:bridge` covers assignment, escalation, mitigation, rollback, practice insights and two-browser account sync. Start an isolated server with `PRODDOWN_TEST_MEMORY=1` for this test so temporary accounts are discarded when that server stops.
 - `npm run test:handsfree` uses generated speech in a fake microphone and real Sarvam requests to verify automatic voice turns, a spoken QA assignment and hang-up. This consumes credits.

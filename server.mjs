@@ -1,5 +1,5 @@
 import { locales, supportedLanguage } from './src/languages.mjs'
-import { speakers } from './src/speakers.mjs'
+import { createSpeech } from './src/tts.mjs'
 import { accounts } from './accounts.mjs'
 import express from 'express'
 import multer from 'multer'
@@ -87,17 +87,18 @@ app.use(
   },
   (req, res, next) => express.json({ limit: req.path === '/account' ? '4mb' : '24kb' })(req, res, next),
 )
-async function sarvam(path, body, ms = 24000) {
+async function sarvam(path, body, ms = 24000, signal) {
+  const timeout = AbortSignal.timeout(ms)
   const form = body instanceof FormData
   const r = await fetch('https://api.sarvam.ai/' + path, {
     method: body ? 'POST' : 'GET',
     redirect: 'error',
-    signal: AbortSignal.timeout(ms),
+    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     headers: { 'api-subscription-key': key, ...(form ? {} : { 'Content-Type': 'application/json' }) },
     body: form ? body : JSON.stringify(body),
   })
-  if (!r.ok)
-    throw bad(
+  if (!r.ok) {
+    const error = bad(
       r.status === 429
         ? 'Sarvam is busy. Retry in a minute.'
         : r.status === 401 || r.status === 403
@@ -107,6 +108,8 @@ async function sarvam(path, body, ms = 24000) {
             : 'Sarvam could not process this request (' + r.status + ').',
       502,
     )
+    throw Object.assign(error, { upstreamStatus: r.status })
+  }
   return r.json()
 }
 accounts(app, bad)
@@ -287,18 +290,21 @@ async function translateText(input, source, target) {
         : await translate(input, source, target)
   return text(output, 4000)
 }
+const speak = createSpeech({ model: process.env.SARVAM_TTS_MODEL?.trim(), request: sarvam })
 app.post('/api/speak', async ({ body: b }, res) => {
   person(b.person)
-  const language_code = lang(b.lang)
-  const speaker = speakers[language_code][b.person]
-  const result = await sarvam('text-to-speech', {
-    text: text(b.text, 1300),
-    language_code,
-    model: 'bulbul:v4-flash',
-    speaker,
+  const controller = new AbortController()
+  res.once('close', () => {
+    if (!res.writableEnded) controller.abort()
   })
-  if (!result.audios?.[0]) throw bad('No speech returned.', 502)
-  const bytes = Buffer.from(result.audios[0], 'base64')
+  const { bytes, expressive } = await speak({
+    text: text(b.text, 1300),
+    language: lang(b.lang),
+    person: b.person,
+    tone: b.tone,
+    signal: controller.signal,
+  })
+  res.set('X-ProdDown-Voice', expressive ? 'expressive' : 'standard')
   res.type(bytes.toString('ascii', 0, 4) === 'RIFF' ? 'audio/wav' : 'audio/mpeg').send(bytes)
 })
 app.post('/api/listen', upload, async (req, res) => {

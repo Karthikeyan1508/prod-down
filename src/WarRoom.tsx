@@ -46,7 +46,7 @@ function backup(by: Name, msg: string, stage: number) {
     : 'Can you trace both receipts back to the requests and explain the first moment the seat was no longer available?'
 }
 function Bubble({ message: m }: { message: Message }) {
-  const { go, speak, speaking, stop, s, c, toast, update, checks, results } = useSim()
+  const { go, speak, speaking, preparing, stop, s, c, toast, update, checks, results } = useSim()
   const [translation, setTranslation] = useState<{ lang: string; text: string }>(),
     [busy, setBusy] = useState(false)
   const lang = m.lang || 'en-IN',
@@ -109,9 +109,11 @@ function Bubble({ message: m }: { message: Message }) {
             <button
               title={active ? 'Stop voice' : 'Play voice'}
               className={'icon sound ' + (active ? 'accent' : '')}
-              onClick={() => (active ? stop() : speak(msg, m.by as Name, translated ? target : lang))}
+              onClick={() =>
+                active ? stop() : speak(msg, m.by as Name, translated ? target : lang, m.tone)
+              }
             >
-              {active ? <AudioLines /> : <Volume2 />}
+              {active ? preparing ? <LoaderCircle className="spin" /> : <AudioLines /> : <Volume2 />}
             </button>
           )}
         </div>
@@ -186,6 +188,7 @@ export function WarRoom({ onReady }: { onReady: (f: (name: Name, text: string) =
     update,
     speak,
     speaking,
+    preparing,
     stop,
     toast,
     configured,
@@ -250,7 +253,8 @@ export function WarRoom({ onReady }: { onReady: (f: (name: Name, text: string) =
         }
         if (cancelled) return
         deliverNext(pending.id!, translation)
-        if (live.current) void speak(translation?.text || pending.text, by, translation?.lang || 'en-IN')
+        if (live.current)
+          void speak(translation?.text || pending.text, by, translation?.lang || 'en-IN', pending.tone)
       },
       pending.assigned
         ? 350
@@ -502,7 +506,7 @@ export function WarRoom({ onReady }: { onReady: (f: (name: Name, text: string) =
       if (id !== token.current || !live.current) return
       setBusy('')
     }
-    void speak(text, s.person, lang)
+    void speak(text, s.person, lang, line?.tone)
   }
   return (
     <aside className="card war" aria-label="War room">
@@ -517,7 +521,7 @@ export function WarRoom({ onReady }: { onReady: (f: (name: Name, text: string) =
               key={n}
               aria-label={'Message ' + n}
               title={n + ' · ' + team[n]}
-              className={activeName === n ? 'onAir' : ''}
+              className={activeName === n && !preparing ? 'onAir' : ''}
               disabled={recording || !!busy}
               onClick={() => contact(n)}
             >
@@ -535,30 +539,41 @@ export function WarRoom({ onReady }: { onReady: (f: (name: Name, text: string) =
         </button>
       </div>
       {calling && (
-        <div className={'calling ' + (speaking || recording || hands.mode === 'talking' ? 'onAir' : '')}>
+        <div
+          className={
+            'calling ' +
+            ((speaking && !preparing) || recording || hands.mode === 'talking' ? 'onAir' : '')
+          }
+        >
           <Avatar who={recording || hands.mode === 'talking' ? 'You' : activeName || s.person} />
           <div>
             <strong>{recording || hands.mode === 'talking' ? 'You' : activeName || s.person}</strong>
             <small>
               {recording
                 ? 'Listening · tap stop to send'
-                : speaking
-                  ? 'Speaking in the call'
-                  : busy ||
-                    (hands.mode === 'connecting'
-                      ? 'Connecting mic…'
-                      : hands.mode === 'talking'
-                        ? 'Speaking · pause to send'
-                        : hands.mode === 'processing'
-                          ? 'Transcribing…'
-                          : hands.active
-                            ? 'Listening · hands-free'
-                            : hands.muted
-                              ? 'Microphone muted'
-                              : 'On call · mic off')}
+                : preparing
+                  ? 'Preparing voice…'
+                  : speaking
+                    ? 'Speaking in the call'
+                    : busy ||
+                      (hands.mode === 'connecting'
+                        ? 'Connecting mic…'
+                        : hands.mode === 'talking'
+                          ? 'Speaking · pause to send'
+                          : hands.mode === 'processing'
+                            ? 'Transcribing…'
+                            : hands.active
+                              ? 'Listening · hands-free'
+                              : hands.muted
+                                ? 'Microphone muted'
+                                : 'On call · mic off')}
             </small>
           </div>
-          <AudioLines className="soundWave" />
+          {preparing ? (
+            <LoaderCircle className="spin soundWave" />
+          ) : (
+            <AudioLines className="soundWave" />
+          )}
           {s.page !== 'Report' && (
             <button
               type="button"
@@ -588,7 +603,7 @@ export function WarRoom({ onReady }: { onReady: (f: (name: Name, text: string) =
             ? 'Hands-free off during debrief dictation.'
             : hands.active
               ? 'Mic on · Speech goes to Sarvam after each pause. Say a teammate’s name to switch.'
-              : 'Hands-free sends each spoken turn to Sarvam. Headphones help prevent echo.'}
+              : 'AI voices · Hands-free sends each spoken turn to Sarvam. Use headphones to prevent echo.'}
         </small>
       )}
       <div

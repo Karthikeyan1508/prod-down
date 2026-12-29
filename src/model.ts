@@ -43,6 +43,7 @@ export type Message = {
   id?: number
   at?: number
   topic?: string
+  tone?: 'urgent' | 'relieved'
   link?: Page
   order?: number
   attempt?: number
@@ -181,8 +182,9 @@ export const Ctx = createContext<{
   playing: boolean
   play: (b: boolean) => void
   sendTo: (person: Name, msg: string) => void
-  speak: (t: string, name: Name, lang: Lang) => Promise<void>
+  speak: (t: string, name: Name, lang: Lang, tone?: Message['tone']) => Promise<void>
   speaking: string
+  preparing: boolean
   stop: () => void
 }>(null!)
 export function useSim() {
@@ -190,13 +192,14 @@ export function useSim() {
 }
 export async function post(path: string, data: object, signal?: AbortSignal) {
   const form = data instanceof FormData
+  const timeout = AbortSignal.timeout(
+    path === 'speak' ? 120000 : path === 'parse' ? 95000 : signal ? 15500 : 33000,
+  )
   const response = await fetch('/api/' + path, {
     method: 'POST',
     headers: { 'X-ProdDown': '1', ...(form ? {} : { 'Content-Type': 'application/json' }) },
     body: form ? data : JSON.stringify(data),
-    signal: signal
-      ? AbortSignal.any([signal, AbortSignal.timeout(15500)])
-      : AbortSignal.timeout(path === 'parse' ? 95000 : 33000),
+    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
   })
   if (!response.ok)
     throw Error((await response.json().catch(() => ({}))).error || 'Request failed. Retry in a moment.')

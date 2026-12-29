@@ -71,3 +71,29 @@ export const speakers = {
     'jyotirmayee_or_edtech',
   ),
 }
+
+// Use multilingual personas where the expressive voice catalog differs.
+// The target language still comes from the team's language selection.
+export const expressiveSpeakers = {
+  ...speakers,
+  'ta-IN': voices(
+    'aparna_en_edtech',
+    'vijay_ta_narration',
+    'simran_en_customer',
+    'sanchita_en_companion',
+  ),
+  'te-IN': voices(
+    'kavitha_te_conversation',
+    'tarun_te_narration',
+    'pooja_te_conversation',
+    'sanchita_en_companion',
+  ),
+  'kn-IN': voices(
+    'chaitra_kn_conversation',
+    'chetan_kn_conversation',
+    'suchitra_kn_narration',
+    'sanchita_en_companion',
+  ),
+  'ml-IN': speakers['en-IN'],
+  'od-IN': speakers['en-IN'],
+}
